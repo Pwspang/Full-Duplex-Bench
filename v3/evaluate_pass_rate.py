@@ -46,6 +46,8 @@ import pathlib
 from typing import List, Dict, Any, Optional, Tuple
 from datetime import datetime
 
+from llm_judge import JUDGE_MODEL, describe_judge, make_judge_client
+
 try:
     from dotenv import load_dotenv
     load_dotenv(".env.local")
@@ -76,8 +78,8 @@ def _get_openai_client():
     global _openai_client
     if _openai_client is None:
         try:
-            from openai import OpenAI
-            _openai_client = OpenAI()
+            _openai_client = make_judge_client()
+            print(f"LLM judge: {describe_judge()}")
         except Exception as e:
             print(f"⚠️  OpenAI client not available: {e}")
             _openai_client = None
@@ -109,7 +111,7 @@ Respond with ONLY a JSON object:
 
     try:
         resp = client.chat.completions.create(
-            model="gpt-4o",
+            model=JUDGE_MODEL,
             messages=[{"role": "user", "content": prompt}],
             temperature=0,
             max_tokens=200,
@@ -498,7 +500,7 @@ def main():
     parser.add_argument("--provider",     type=str, default="gpt_realtime")
     parser.add_argument("--dry-run",      action="store_true")
     parser.add_argument("--use-llm",      action="store_true",
-                        help="Use gpt-4o as LLM judge for arguments and response quality")
+                        help="Use an LLM judge for arguments and response quality (gpt-4o by default; see llm_judge.py)")
     args = parser.parse_args()
 
     if args.dry_run:

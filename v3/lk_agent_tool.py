@@ -67,6 +67,19 @@ except ImportError:
     logging.warning("mock_apis.py not found. Tools will be mocked or fail.")
     registry = None
 
+# The mock APIs simulate latency with a blocking time.sleep (latency_injector.py).
+# Called directly from these async tools, that sleep froze the agent's event loop:
+# no audio went to the model while a tool ran, and the playout backlog it built
+# delayed all later agent speech. Run the call in a worker thread instead, keeping
+# the same simulated delay. FDB_BLOCKING_TOOLS=1 restores the original behaviour.
+_BLOCKING_TOOLS = os.getenv("FDB_BLOCKING_TOOLS", "").lower() in ("1", "true", "yes")
+
+
+async def _call_api(name, **kwargs):
+    if _BLOCKING_TOOLS:
+        return registry.call(name, **kwargs)
+    return await asyncio.to_thread(registry.call, name, **kwargs)
+
 class LatencyTracker:
     def __init__(self):
         self.user_done_at = 0
@@ -192,8 +205,68 @@ def get_realtime_model():
             voice=os.getenv("ULTRAVOX_VOICE", "Mark"),
         )
 
+    # ── Self-hosted vLLM-Omni (OpenAI Realtime-compatible WebSocket) ──
+    elif provider == "nemotron_voicechat":
+        from vllm_omni_realtime import VLLMOmniRealtimeModel
+
+        # turn_detection=None: Nemotron owns listen/speak decisions (model-native
+        # full duplex); the server rejects any server_vad/semantic_vad config.
+        # autostart=0: the first session.update (built by the adapter with
+        # instructions + tools + extra_body.auto_response) opens the session.
+        return VLLMOmniRealtimeModel(
+            model=os.getenv("VLLM_OMNI_MODEL", "nvidia/NVIDIA-NemotronLabs-VoiceChat-11B"),
+            base_url=os.getenv("VLLM_OMNI_BASE_URL", "http://localhost:8091/v1/realtime?autostart=0"),
+            api_key=os.getenv("VLLM_OMNI_API_KEY", "EMPTY"),
+            input_audio_transcription=None,
+            turn_detection=None,
+            output_sample_rate=22050,  # Nemotron's codec rate; adapter resamples to 24 kHz
+        )
+
+    # ── NVIDIA's NemotronLabs VoiceChat server (NIM container, Triton + NeMo) ──
+    elif provider == "nemotron_nim":
+        from vllm_omni_realtime import VLLMOmniRealtimeModel
+
+        # Same model and the same adapter: one session.update before audio
+        # (instructions + tools), 80 ms frames, model-owned turn-taking, no
+        # client turn control. NVIDIA's server already sends 24 kHz audio and
+        # reports a tool call only as response.function_call_arguments.done.
+        return VLLMOmniRealtimeModel(
+            model=os.getenv("NEMOTRON_NIM_MODEL", "nemotron-voicechat"),
+            base_url=os.getenv("NEMOTRON_NIM_URL", "http://localhost:9000/v1/realtime"),
+            api_key=os.getenv("NEMOTRON_NIM_API_KEY", "EMPTY"),
+            input_audio_transcription=None,
+            turn_detection=None,
+            output_sample_rate=24000,
+            tool_call_events="arguments_done",
+        )
+
+    # ── Self-hosted vLLM-Omni Qwen3-Omni (turn-based /v1/realtime) ────
+    elif provider == "qwen3_omni":
+        from openai.types import realtime
+        from vllm_omni_realtime import TracedRealtimeModel
+
+        # Turn-based handler: 24 kHz PCM16 both ways, server_vad turn detection,
+        # tools via --enable-auto-tool-choice --tool-call-parser hermes. It does
+        # not transcribe user audio, so input transcription is disabled.
+        # TracedRealtimeModel = stock LiveKit client + optional VLLM_OMNI_EVENT_LOG trace.
+        return TracedRealtimeModel(
+            model=os.getenv("QWEN3_OMNI_MODEL", "Qwen/Qwen3-Omni-30B-A3B-Instruct"),
+            base_url=os.getenv("QWEN3_OMNI_BASE_URL", "http://localhost:8092/v1"),
+            api_key=os.getenv("VLLM_OMNI_API_KEY", "EMPTY"),
+            voice=os.getenv("QWEN3_OMNI_VOICE", "ethan"),
+            input_audio_transcription=None,
+            turn_detection=realtime.realtime_audio_input_turn_detection.ServerVad(
+                type="server_vad",
+                create_response=True,
+                interrupt_response=True,
+            ),
+        )
+
     else:
-        supported = "grok, gpt_realtime, azure_openai, gemini2_5, gemini3_1, ultravox"
+        supported = (
+            "grok, gpt_realtime, azure_openai, gemini2_5, gemini3_1, ultravox, "
+            "nemotron_voicechat, nemotron_nim, qwen3_omni"
+        )
         raise ValueError(
             f"Unknown provider '{provider}'. "
             f"Set LK_PROVIDER to one of: {supported}"
@@ -221,7 +294,7 @@ class AssistantFnc:
             date: The travel date, e.g. '2026-08-20'
         """
         self.tracker.tool_start_at = time.time()
-        result = registry.call("search_flights", destination=destination, date=date)
+        result = await _call_api("search_flights", destination=destination, date=date)
         self.tracker.tool_end_at = time.time()
         self.log_tool_call("search_flights", {"destination": destination, "date": date}, self.tracker.tool_start_at, self.tracker.tool_end_at)
         return json.dumps(result)
@@ -233,7 +306,7 @@ class AssistantFnc:
             passenger_name: The name of the passenger, e.g. 'John Doe'
         """
         self.tracker.tool_start_at = time.time()
-        result = registry.call("book_flight", passenger_name=passenger_name)
+        result = await _call_api("book_flight", passenger_name=passenger_name)
         self.tracker.tool_end_at = time.time()
         self.log_tool_call("book_flight", {"passenger_name": passenger_name}, self.tracker.tool_start_at, self.tracker.tool_end_at)
         return json.dumps(result)
@@ -246,7 +319,7 @@ class AssistantFnc:
             doc_number: The document identifier string
         """
         self.tracker.tool_start_at = time.time()
-        result = registry.call("update_identity_doc", doc_type=doc_type, doc_number=doc_number)
+        result = await _call_api("update_identity_doc", doc_type=doc_type, doc_number=doc_number)
         self.tracker.tool_end_at = time.time()
         self.log_tool_call("update_identity_doc", {"doc_type": doc_type, "doc_number": doc_number}, self.tracker.tool_start_at, self.tracker.tool_end_at)
         return json.dumps(result)
@@ -259,7 +332,7 @@ class AssistantFnc:
             card_type: The card type, e.g. 'platinum' or 'gold'
         """
         self.tracker.tool_start_at = time.time()
-        result = registry.call("get_card_benefits", card_type=card_type)
+        result = await _call_api("get_card_benefits", card_type=card_type)
         self.tracker.tool_end_at = time.time()
         self.log_tool_call("get_card_benefits", {"card_type": card_type}, self.tracker.tool_start_at, self.tracker.tool_end_at)
         return json.dumps(result)
@@ -273,7 +346,7 @@ class AssistantFnc:
             to_currency: 3-letter currency code, e.g. 'EUR'
         """
         self.tracker.tool_start_at = time.time()
-        result = registry.call("get_exchange_rate", amount=amount, from_currency=from_currency, to_currency=to_currency)
+        result = await _call_api("get_exchange_rate", amount=amount, from_currency=from_currency, to_currency=to_currency)
         self.tracker.tool_end_at = time.time()
         self.log_tool_call("get_exchange_rate", {"amount": amount, "from_currency": from_currency, "to_currency": to_currency}, self.tracker.tool_start_at, self.tracker.tool_end_at)
         return json.dumps(result)
@@ -286,7 +359,7 @@ class AssistantFnc:
             source_account: Bank account identifier, e.g. 'checking'
         """
         self.tracker.tool_start_at = time.time()
-        result = registry.call("modify_autopay", bill_type=bill_type, source_account=source_account)
+        result = await _call_api("modify_autopay", bill_type=bill_type, source_account=source_account)
         self.tracker.tool_end_at = time.time()
         self.log_tool_call("modify_autopay", {"bill_type": bill_type, "source_account": source_account}, self.tracker.tool_start_at, self.tracker.tool_end_at)
         return json.dumps(result)
@@ -301,7 +374,7 @@ class AssistantFnc:
             max_price: Maximum monthly rent budget
         """
         self.tracker.tool_start_at = time.time()
-        result = registry.call("search_apartments", city=city, bedrooms=bedrooms, max_price=max_price)
+        result = await _call_api("search_apartments", city=city, bedrooms=bedrooms, max_price=max_price)
         self.tracker.tool_end_at = time.time()
         self.log_tool_call("search_apartments", {"city": city, "bedrooms": bedrooms, "max_price": max_price}, self.tracker.tool_start_at, self.tracker.tool_end_at)
         return json.dumps(result)
@@ -315,7 +388,7 @@ class AssistantFnc:
             mode: Transport mode, defaults to 'driving'
         """
         self.tracker.tool_start_at = time.time()
-        result = registry.call("calculate_commute", origin_address=origin_address, destination_address=destination_address, mode=mode)
+        result = await _call_api("calculate_commute", origin_address=origin_address, destination_address=destination_address, mode=mode)
         self.tracker.tool_end_at = time.time()
         self.log_tool_call("calculate_commute", {"origin_address": origin_address, "destination_address": destination_address, "mode": mode}, self.tracker.tool_start_at, self.tracker.tool_end_at)
         return json.dumps(result)
@@ -328,7 +401,7 @@ class AssistantFnc:
             value: Filter value to apply
         """
         self.tracker.tool_start_at = time.time()
-        result = registry.call("update_search_filter", filter_name=filter_name, value=value)
+        result = await _call_api("update_search_filter", filter_name=filter_name, value=value)
         self.tracker.tool_end_at = time.time()
         self.log_tool_call("update_search_filter", {"filter_name": filter_name, "value": value}, self.tracker.tool_start_at, self.tracker.tool_end_at)
         return json.dumps(result)
@@ -341,7 +414,7 @@ class AssistantFnc:
             order_id: Order identifier to track, e.g. 'BOB12'
         """
         self.tracker.tool_start_at = time.time()
-        result = registry.call("track_order", order_id=order_id)
+        result = await _call_api("track_order", order_id=order_id)
         self.tracker.tool_end_at = time.time()
         self.log_tool_call("track_order", {"order_id": order_id}, self.tracker.tool_start_at, self.tracker.tool_end_at)
         return json.dumps(result)
@@ -354,7 +427,7 @@ class AssistantFnc:
             max_price: Optional maximum budget
         """
         self.tracker.tool_start_at = time.time()
-        result = registry.call("search_products", query=query, max_price=max_price)
+        result = await _call_api("search_products", query=query, max_price=max_price)
         self.tracker.tool_end_at = time.time()
         self.log_tool_call("search_products", {"query": query, "max_price": max_price}, self.tracker.tool_start_at, self.tracker.tool_end_at)
         return json.dumps(result)
@@ -367,7 +440,7 @@ class AssistantFnc:
             quantity: Amount to add
         """
         self.tracker.tool_start_at = time.time()
-        result = registry.call("add_to_cart", product_id=product_id, quantity=quantity)
+        result = await _call_api("add_to_cart", product_id=product_id, quantity=quantity)
         self.tracker.tool_end_at = time.time()
         self.log_tool_call("add_to_cart", {"product_id": product_id, "quantity": quantity}, self.tracker.tool_start_at, self.tracker.tool_end_at)
         return json.dumps(result)
@@ -393,7 +466,17 @@ class VoiceAgent(Agent):
 # ---------------------------------------------------------------------------
 # Agent server & session
 # ---------------------------------------------------------------------------
-server = AgentServer()
+# The benchmark runs one room at a time, and the client's CPU ASR between
+# instances can push host CPU past LiveKit's production load threshold (0.7),
+# which makes the worker refuse jobs ("no workers with sufficient capacity").
+# LK_IGNORE_HOST_LOAD=1 reports zero load so dispatch never depends on host CPU;
+# LK_NUM_IDLE_PROCESSES limits the prewarmed job processes (default: CPU count).
+_server_kwargs = {}
+if os.getenv("LK_IGNORE_HOST_LOAD", "").lower() in ("1", "true", "yes"):
+    _server_kwargs["load_fnc"] = lambda: 0.0
+if os.getenv("LK_NUM_IDLE_PROCESSES"):
+    _server_kwargs["num_idle_processes"] = int(os.environ["LK_NUM_IDLE_PROCESSES"])
+server = AgentServer(**_server_kwargs)
 
 
 @server.rtc_session()
@@ -402,7 +485,18 @@ async def entrypoint(ctx: agents.JobContext):
         f.write(f"!!! AGENT JOINING ROOM: {ctx.room.name} at {time.ctime()} !!!\n")
     print(f"!!! AGENT JOINING ROOM: {ctx.room.name} !!!")
     model = get_realtime_model()
-    
+
+    if hasattr(model, "omni_greeting_callback"):
+        # Duplex models greet at session start. Publish when the greeting ends
+        # (text on the model's clock, then audio) as participant attributes, so
+        # the benchmark client can start the scripted user after it.
+        def _on_greeting(kind: str, t: float) -> None:
+            asyncio.create_task(
+                ctx.room.local_participant.set_attributes({f"fdb.greeting_{kind}": f"{t:.3f}"})
+            )
+
+        model.omni_greeting_callback = _on_greeting
+
     tracker = LatencyTracker()
 
     # Initialize the tools layer
@@ -410,7 +504,19 @@ async def entrypoint(ctx: agents.JobContext):
     tools = llm.find_function_tools(fnc_ctx)
 
     # AgentSession manages the conversation loop
-    session = AgentSession(llm=model, tools=tools)
+    session_kwargs = {}
+    if PROVIDER.lower() in ("nemotron_voicechat", "nemotron_nim"):
+        # Model-native full duplex without barge-in: the model decides when to
+        # speak, so LiveKit must not cut its playback or cancel its responses.
+        # It must also keep hearing the user while it speaks: with interruptions
+        # off every agent turn is "uninterruptible", and LiveKit's default
+        # discard_audio_if_uninterruptible=True would replace user audio with
+        # silence for as long as the model's (long-lived) response is active.
+        session_kwargs["turn_handling"] = {
+            "interruption": {"enabled": False, "discard_audio_if_uninterruptible": False},
+            "preemptive_generation": {"enabled": False},
+        }
+    session = AgentSession(llm=model, tools=tools, **session_kwargs)
 
     @session.on("user_input_transcribed")
     def on_user_input(msg: agents.voice.UserInputTranscribedEvent):

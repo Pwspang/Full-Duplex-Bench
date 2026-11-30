@@ -208,6 +208,16 @@ python analyze_tool_latency.py \
 
 **Note**: The `--use-llm` flag uses gpt-4o as an LLM judge for semantic argument matching and response quality evaluation. Without it, argument matching falls back to exact string comparison and response accuracy is skipped.
 
+**Other judges**: the judge (also used by `analyze_tool_latency.py`) can be any OpenAI-compatible endpoint, configured in `llm_judge.py` through environment variables. Scores from a judge other than gpt-4o are not directly comparable with published results.
+
+```bash
+# DeepSeek
+JUDGE_PROVIDER=deepseek DEEPSEEK_API_KEY=sk-... python evaluate_pass_rate.py --use-llm ...
+
+# Any OpenAI-compatible server (e.g. vLLM)
+JUDGE_BASE_URL=http://localhost:8000/v1 JUDGE_API_KEY=EMPTY JUDGE_MODEL=<served model> python evaluate_pass_rate.py --use-llm ...
+```
+
 ### Evaluation Outputs
 
 Each evaluation step produces a JSON report in `v3/`:

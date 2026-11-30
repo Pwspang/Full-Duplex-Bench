@@ -130,7 +130,8 @@ def load_asr_model():
     print("🔊 Loading ASR model...")
     import nemo.collections.asr as nemo_asr
     model = nemo_asr.models.ASRModel.from_pretrained(model_name=ASR_MODEL_NAME)
-    if hasattr(model, 'cuda'):
+    import torch
+    if hasattr(model, 'cuda') and torch.cuda.is_available():
         model = model.cuda()
     print("✅ ASR model loaded")
     return model

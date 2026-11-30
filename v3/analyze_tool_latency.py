@@ -33,6 +33,8 @@ import argparse
 from pathlib import Path
 from typing import Optional, Tuple
 
+from llm_judge import JUDGE_MODEL, describe_judge, make_judge_client
+
 try:
     from dotenv import load_dotenv
     load_dotenv(os.path.join(os.path.dirname(__file__), ".env.local"))
@@ -93,7 +95,7 @@ def identify_key_info(user_end: float, asr_chunks: list, tool_calls: list, clien
     )
 
     response = client.chat.completions.create(
-        model="gpt-4o",
+        model=JUDGE_MODEL,
         messages=[
             {"role": "system", "content": SYSTEM_PROMPT},
             {"role": "user", "content": user_prompt}
@@ -268,7 +270,8 @@ def main():
     args = parser.parse_args()
 
     output_path = args.output or f"{args.provider}_latency_report.json"
-    client = OpenAI(api_key=os.getenv("OPENAI_API_KEY"))
+    client = make_judge_client()
+    print(f"LLM judge: {describe_judge()}")
 
     results_dir = Path(args.results_dir).resolve()
     result_files = sorted(results_dir.rglob(f"result_{args.provider}.json"))

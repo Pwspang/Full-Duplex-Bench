@@ -21,9 +21,11 @@ Environment variables (in .env.local):
 
 import argparse
 import asyncio
+import json
 import logging
 import os
 import subprocess
+import time
 import wave
 
 import numpy as np
@@ -101,8 +103,32 @@ PUBLISH_SAMPLE_RATE = 48000
 CAPTURE_SAMPLE_RATE = 24000  # sample rate we request when receiving agent audio
 CHUNK_DURATION_MS = 20  # 20 ms chunks (standard for WebRTC)
 
+# Optional greeting wait (off by default, so other providers are unaffected).
+# Full-duplex models such as Nemotron VoiceChat introduce themselves when a
+# session starts. With FDB_WAIT_FOR_GREETING_S=<max seconds> (or
+# --wait-for-greeting), the client streams silence until the agent has spoken
+# and then been quiet for FDB_GREETING_QUIET_S, and only then starts the input
+# WAV. The recording window and STREAM_START_TIME start there too, so the
+# greeting is not part of the measured output.
+WAIT_FOR_GREETING_S = float(os.getenv("FDB_WAIT_FOR_GREETING_S") or 0)
+GREETING_QUIET_S = float(os.getenv("FDB_GREETING_QUIET_S") or 1.5)
+GREETING_VOICE_DBFS = -45.0  # agent audio above this counts as speech
+# FDB_GREETING_MODE:
+#   "audio"  (default) start after hearing the greeting end (+ FDB_GREETING_QUIET_S).
+#   "signal" start FDB_GREETING_REPLY_DELAY_S after the agent reports that the
+#            greeting's *text* ended on the model's own clock (participant
+#            attribute fdb.greeting_text_done, published by lk_agent_tool.py for
+#            vLLM-Omni duplex models). The model's audio trails its text by
+#            seconds, so this is when the model expects a reply. Agent audio is
+#            recorded as silence until fdb.greeting_audio_done (greeting audio
+#            finished), at most FDB_GREETING_MASK_MAX_S into the recording.
+GREETING_MODE = (os.getenv("FDB_GREETING_MODE") or "audio").lower()
+GREETING_REPLY_DELAY_S = float(os.getenv("FDB_GREETING_REPLY_DELAY_S") or 0.5)
+GREETING_MASK_MAX_S = float(os.getenv("FDB_GREETING_MASK_MAX_S") or 10.0)
 
-async def run(input_wav: str, output_wav: str, room_name: str):
+
+async def run(input_wav: str, output_wav: str, room_name: str, wait_for_greeting_s: float | None = None):
+    wait_for_greeting_s = WAIT_FOR_GREETING_S if wait_for_greeting_s is None else wait_for_greeting_s
     url = os.getenv("LIVEKIT_URL")
     api_key = os.getenv("LIVEKIT_API_KEY")
     api_secret = os.getenv("LIVEKIT_API_SECRET")
@@ -145,6 +171,8 @@ async def run(input_wav: str, output_wav: str, room_name: str):
     write_pos = 0  # next sample position to write into output_buf
     recording_started = asyncio.Event()
     recording_stop = asyncio.Event()
+    # Agent speech seen before the recording window (greeting wait only).
+    greeting = {"spoke": False, "first_voice": 0.0, "last_voice": 0.0}
 
     # ── Connect to room ───────────────────────────────────────────────
     room = rtc.Room()
@@ -161,8 +189,23 @@ async def run(input_wav: str, output_wav: str, room_name: str):
         )
         log.info("Receiving agent audio …")
 
-        # Wait until we actually start streaming input so the clocks align
-        await recording_started.wait()
+        if wait_for_greeting_s > 0:
+            # Watch (but do not record) the agent's audio until the input
+            # starts, so the client knows when the greeting is over.
+            async for frame_event in stream:
+                if recording_started.is_set():
+                    break
+                samples = np.frombuffer(bytes(frame_event.frame.data), dtype=np.int16).astype(np.float32)
+                rms = float(np.sqrt(np.mean(samples * samples))) / 32768.0 if samples.size else 0.0
+                if rms > 0 and 20 * np.log10(rms) > GREETING_VOICE_DBFS:
+                    if not greeting["spoke"]:
+                        greeting["first_voice"] = time.time()
+                    greeting["spoke"] = True
+                    greeting["last_voice"] = time.monotonic()
+                    greeting["last_voice_wall"] = time.time()
+        else:
+            # Wait until we actually start streaming input so the clocks align
+            await recording_started.wait()
 
         try:
             while not recording_stop.is_set():
@@ -171,6 +214,15 @@ async def run(input_wav: str, output_wav: str, room_name: str):
                     frame_event = await asyncio.wait_for(stream.__anext__(), timeout=0.5)
                     frame = frame_event.frame
                     samples = np.frombuffer(bytes(frame.data), dtype=np.int16)
+                    if (
+                        wait_for_greeting_s > 0
+                        and GREETING_MODE == "signal"
+                        and not greeting.get("audio_done")
+                        and write_pos < GREETING_MASK_MAX_S * CAPTURE_SAMPLE_RATE
+                    ):
+                        # The greeting's audio is still playing: keep the timeline, drop the sound.
+                        samples = np.zeros_like(samples)
+                        greeting["masked_until"] = (write_pos + len(samples)) / CAPTURE_SAMPLE_RATE
                     n = len(samples)
                     remaining = target_samples - write_pos
                     if remaining <= 0:
@@ -207,6 +259,18 @@ async def run(input_wav: str, output_wav: str, room_name: str):
             nonlocal receiving_task
             receiving_task = asyncio.create_task(_receive_agent_audio(track))
 
+    @room.on("participant_attributes_changed")
+    def on_attributes_changed(*args):
+        # (changed_attributes, participant); greeting signals from the agent.
+        changed = next((a for a in args if isinstance(a, dict)), {})
+        for kind in ("text_done", "audio_done"):
+            value = changed.get(f"fdb.greeting_{kind}")
+            if value is not None and not greeting.get(kind):
+                greeting[kind] = time.monotonic()
+                greeting[f"{kind}_agent_wall"] = float(value)
+                greeting[f"{kind}_client_wall"] = time.time()
+                log.info("Agent signalled greeting %s.", kind)
+
     @room.on("participant_connected")
     def on_participant_connected(participant: rtc.RemoteParticipant):
         log.info("Participant joined: %s (%s)", participant.identity, participant.name)
@@ -239,9 +303,43 @@ async def run(input_wav: str, output_wav: str, room_name: str):
     samples_per_chunk = src_rate * CHUNK_DURATION_MS // 1000
     chunk_bytes = samples_per_chunk * src_channels * SAMPLE_WIDTH
 
+    # ── Optional: let the agent finish its greeting first ────────────
+    if wait_for_greeting_s > 0:
+        # Keep streaming silence: a frame-locked duplex model only advances
+        # (and so only greets) while input frames arrive.
+        silence = b"\x00" * chunk_bytes
+        wait_start = time.monotonic()
+        log.info("Waiting up to %.1fs for the agent's greeting …", wait_for_greeting_s)
+        while True:
+            now = time.monotonic()
+            if GREETING_MODE == "signal":
+                if greeting.get("text_done") and now - greeting["text_done"] >= GREETING_REPLY_DELAY_S:
+                    log.info("Greeting text ended (agent signal); starting input after %.2fs.", now - wait_start)
+                    break
+            elif greeting["spoke"] and now - greeting["last_voice"] >= GREETING_QUIET_S:
+                log.info("Agent greeting finished after %.2fs; starting input.", now - wait_start)
+                break
+            if now - wait_start >= wait_for_greeting_s:
+                log.info(
+                    "Greeting wait timed out after %.1fs (agent spoke: %s); starting input.",
+                    wait_for_greeting_s, greeting["spoke"],
+                )
+                break
+            await source.capture_frame(
+                rtc.AudioFrame(
+                    data=silence,
+                    sample_rate=src_rate,
+                    num_channels=src_channels,
+                    samples_per_channel=samples_per_chunk,
+                )
+            )
+            await asyncio.sleep(CHUNK_DURATION_MS / 1000)
+        print(f"GREETING_WAIT_S: {time.monotonic() - wait_start:.3f}")
+
     # Signal recording start — the receive task starts writing from here
-    import time
     stream_start_time = time.time()
+    if wait_for_greeting_s > 0:
+        greeting["wait_started_wall"] = stream_start_time - (time.monotonic() - wait_start)
     print(f"STREAM_START_TIME: {stream_start_time}")
     recording_started.set()
     log.info("Recording started (%.2fs window).", duration_sec)
@@ -301,6 +399,27 @@ async def run(input_wav: str, output_wav: str, room_name: str):
             except asyncio.CancelledError:
                 pass
 
+    # ── Greeting timings (wall clock) for timeline analysis ───────────
+    if wait_for_greeting_s > 0:
+        with open(output_wav + ".greeting.json", "w") as f:
+            json.dump(
+                {
+                    "mode": GREETING_MODE,
+                    "wait_started": greeting.get("wait_started_wall"),
+                    "stream_start_time": stream_start_time,
+                    "agent_first_voice": greeting.get("first_voice") or None,
+                    "agent_last_voice": greeting.get("last_voice_wall"),
+                    "quiet_s": GREETING_QUIET_S,
+                    "reply_delay_s": GREETING_REPLY_DELAY_S,
+                    "text_done_agent_wall": greeting.get("text_done_agent_wall"),
+                    "text_done_client_wall": greeting.get("text_done_client_wall"),
+                    "audio_done_agent_wall": greeting.get("audio_done_agent_wall"),
+                    "audio_done_client_wall": greeting.get("audio_done_client_wall"),
+                    "recording_masked_until_s": greeting.get("masked_until"),
+                },
+                f,
+            )
+
     # ── Save output (exact same duration as input) ────────────────────
     out_bytes = output_buf.tobytes()
     write_wav(output_wav, out_bytes, CAPTURE_SAMPLE_RATE, 1)
@@ -339,8 +458,15 @@ def main():
         "--room", default="test-room",
         help="LiveKit room name (default: test-room).",
     )
+    parser.add_argument(
+        "--wait-for-greeting", type=float, default=None, metavar="SECONDS",
+        help=(
+            "Stream silence until the agent has greeted and gone quiet (at most "
+            "SECONDS), then start the input. Default: FDB_WAIT_FOR_GREETING_S or off."
+        ),
+    )
     args = parser.parse_args()
-    asyncio.run(run(args.input, args.output, args.room))
+    asyncio.run(run(args.input, args.output, args.room, args.wait_for_greeting))
 
 
 if __name__ == "__main__":
