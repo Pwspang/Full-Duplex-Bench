@@ -1,0 +1,34 @@
+{
+  "s00000": {
+    "compared": 425,
+    "mismatches": 24,
+    "mismatch_percent": 5.647058823529412,
+    "first_difference_seq": 67,
+    "real_input_mismatches": 24,
+    "drain_mismatches": 0
+  },
+  "s00001": {
+    "compared": 425,
+    "mismatches": 0,
+    "mismatch_percent": 0.0,
+    "first_difference_seq": null,
+    "real_input_mismatches": 0,
+    "drain_mismatches": 0
+  },
+  "s00002": {
+    "compared": 425,
+    "mismatches": 0,
+    "mismatch_percent": 0.0,
+    "first_difference_seq": null,
+    "real_input_mismatches": 0,
+    "drain_mismatches": 0
+  },
+  "s00003": {
+    "compared": 425,
+    "mismatches": 140,
+    "mismatch_percent": 32.94117647058823,
+    "first_difference_seq": 91,
+    "real_input_mismatches": 140,
+    "drain_mismatches": 0
+  }
+}

@@ -1,0 +1,2 @@
+source "$HOME/fdb/omni-venv/bin/activate"
+export PATH="$HOME/fdb/capacity/phase2/nemotron/profile_proxy/bin:$PATH"

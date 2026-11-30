@@ -1,0 +1,17 @@
+{
+  "mps_control_probes": {
+    "73955": {
+      "returncode": 1,
+      "stdout": "",
+      "stderr": "Cannot find MPS control daemon process\n"
+    }
+  },
+  "utc": "2026-11-27T16:36:57.552036+00:00",
+  "ts": 794243982765463,
+  "hostname": "node08",
+  "owned_gpu_jobs": [
+    "73955"
+  ],
+  "remaining_owned_processes": [],
+  "count": 0
+}

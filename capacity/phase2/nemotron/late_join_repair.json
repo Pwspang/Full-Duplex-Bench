@@ -1,0 +1,11 @@
+{
+  "approval_message": "msg_561d0e830035",
+  "reason": "Open fourth WebSocket at actual 300-second arrival; previous idle socket had closed",
+  "started_wall": 1795799799.3860476,
+  "paused_controller": 122388,
+  "corrected_started_wall": 1795799943.989453,
+  "corrected_run_dir": "/export/home4/wspang/fdb/capacity_runs/phase2/nemotron-b2/age-latejoin-corrected",
+  "corrected_valid": true,
+  "controller_resumed": true,
+  "ended_wall": 1795800392.2847266
+}

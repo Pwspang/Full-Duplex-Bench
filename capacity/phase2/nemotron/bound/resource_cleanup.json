@@ -1,0 +1,14 @@
+{
+  "owned_job_ids": [
+    "74262",
+    "74263",
+    "74277",
+    "74278"
+  ],
+  "remaining_owned_jobs": [],
+  "all_owned_jobs_gone": true,
+  "no_new_gpu_submitted_after_one_gpu_instruction": true,
+  "renewal_skipped": "material token-equivalence failure",
+  "cleanup_wall": 1796010074.238045,
+  "gpu_teardown_basis": "all model launchers stopped and Slurm owned jobs absent; optional final NVML query was interrupted"
+}

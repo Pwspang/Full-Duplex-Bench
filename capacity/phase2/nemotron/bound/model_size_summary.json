@@ -1,0 +1,38 @@
+{
+  "checkpoint": "/export/home4/wspang/.cache/huggingface/hub/models--nvidia--NVIDIA-NemotronLabs-VoiceChat-11B/snapshots/443794ea956ef0065f001967ffd00e77f519cb39",
+  "groups": {
+    "embedding_bypassed_in_forward": {
+      "numel": 587202560,
+      "bf16_bytes": 1174405120,
+      "matrix_numel": 587202560,
+      "tensors": 1
+    },
+    "function_head": {
+      "numel": 587202560,
+      "bf16_bytes": 1174405120,
+      "matrix_numel": 587202560,
+      "tensors": 1
+    },
+    "backbone_forward": {
+      "numel": 7713822208,
+      "bf16_bytes": 15427644416,
+      "matrix_numel": 7712948224,
+      "tensors": 339
+    },
+    "lm_head": {
+      "numel": 587202560,
+      "bf16_bytes": 1174405120,
+      "matrix_numel": 587202560,
+      "tensors": 1
+    },
+    "perception": {
+      "numel": 613767056,
+      "bf16_bytes": 1227534112,
+      "matrix_numel": 613464960,
+      "tensors": 640
+    }
+  },
+  "raw_sha256": "567f45058f9cde9b2fcb640700ae1a055247b58057058a74992d1854d41952d0",
+  "bandwidth_spec_bytes_per_s": 1790000000000.0,
+  "backbone_weight_floor_ms": 8.618795763128492
+}

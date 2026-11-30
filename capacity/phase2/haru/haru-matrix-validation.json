@@ -1,0 +1,20 @@
+{
+  "received_audio_packet_sizes": {
+    "6400": 2927211
+  },
+  "expected_configurations": 68,
+  "observed_configurations": 68,
+  "attempts": 68,
+  "valid_attempts": 68,
+  "invalid_attempts": 0,
+  "missing": [],
+  "unexpected": [],
+  "issues": [],
+  "counts_by_block": {
+    "B1": 36,
+    "B1x": 8,
+    "B2": 3,
+    "B3": 21
+  },
+  "complete": true
+}

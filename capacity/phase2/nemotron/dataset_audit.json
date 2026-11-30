@@ -1,0 +1,18 @@
+{
+  "manifest_rows": 68,
+  "unique_run_directories": 67,
+  "valid_rows": 65,
+  "invalid_rows": 3,
+  "B1_complete": true,
+  "B3_complete": true,
+  "max_valid_residual_lateness_p99_ms": 1.37745184,
+  "all_valid_runs_exact_admission": true,
+  "late_join_actual_arrival_s": 300.118662908,
+  "late_join_controller_resumed": true,
+  "protocol": {
+    "silence_continuation": false,
+    "drain_frames": 50,
+    "drain_s": 4
+  },
+  "gpu_allocation_hours": 4.712777777777778
+}

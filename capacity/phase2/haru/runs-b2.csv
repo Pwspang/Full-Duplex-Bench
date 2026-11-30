@@ -1,0 +1,4 @@
+run_dir,model,block,N,phase,jitter,start,audio,duration_s,server_cores,contender_duty,seed,valid,note,raw_lateness_p99_ms,residual_lateness_p99_ms
+/export/home4/wspang/fdb/capacity_runs/phase2/haru-b2/b2-n44-aligned-none-busy-c16-d0-s1-a1,haru,B2,44,aligned,none,simultaneous,busy,480,16,0,1,1,healthy,1.3502702300000002,1.3502702300000002
+/export/home4/wspang/fdb/capacity_runs/phase2/haru-b2/b2-n44-aligned-none-mostly_silent-c16-d0-s1-a1,haru,B2,44,aligned,none,simultaneous,mostly_silent,480,16,0,1,1,healthy,1.2911741900000002,1.2911741900000002
+/export/home4/wspang/fdb/capacity_runs/phase2/haru-b2/b2-n44-aligned-none-fdb_clips-c16-d0-s1-latejoin-a1,haru,B2,44,aligned,none,late_join:300,fdb_clips,420,16,0,1,1,healthy,1.42290906,1.42290906

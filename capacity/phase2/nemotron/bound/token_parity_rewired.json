@@ -1,0 +1,187 @@
+{
+  "input_identical": true,
+  "inputs": {
+    "s00000": [
+      "fdb_clips_7ef95be7ae10.npy",
+      "114",
+      "0"
+    ],
+    "s00001": [
+      "fdb_clips_7f7349d06da2.npy",
+      "431",
+      "0"
+    ],
+    "s00002": [
+      "fdb_clips_c8467bbd9c95.npy",
+      "609",
+      "0"
+    ],
+    "s00003": [
+      "fdb_clips_01329db5a30b.npy",
+      "277",
+      "0"
+    ]
+  },
+  "scalar_tokens": 1700,
+  "batch_tokens": 1700,
+  "compared": 1700,
+  "mismatches": 164,
+  "first_mismatches": [
+    {
+      "client": "s00000",
+      "seq": 67,
+      "scalar": 7357,
+      "batched": 5449
+    },
+    {
+      "client": "s00000",
+      "seq": 68,
+      "scalar": 2181,
+      "batched": 3686
+    },
+    {
+      "client": "s00000",
+      "seq": 96,
+      "scalar": 3880,
+      "batched": 2663
+    },
+    {
+      "client": "s00000",
+      "seq": 97,
+      "scalar": 14193,
+      "batched": 10957
+    },
+    {
+      "client": "s00000",
+      "seq": 98,
+      "scalar": 1462,
+      "batched": 3367
+    },
+    {
+      "client": "s00000",
+      "seq": 99,
+      "scalar": 104866,
+      "batched": 1636
+    },
+    {
+      "client": "s00000",
+      "seq": 100,
+      "scalar": 1454,
+      "batched": 1736
+    },
+    {
+      "client": "s00000",
+      "seq": 101,
+      "scalar": 9314,
+      "batched": 4811
+    },
+    {
+      "client": "s00000",
+      "seq": 102,
+      "scalar": 1505,
+      "batched": 8352
+    },
+    {
+      "client": "s00000",
+      "seq": 103,
+      "scalar": 12589,
+      "batched": 2314
+    },
+    {
+      "client": "s00000",
+      "seq": 104,
+      "scalar": 9246,
+      "batched": 2143
+    },
+    {
+      "client": "s00000",
+      "seq": 105,
+      "scalar": 1639,
+      "batched": 2663
+    },
+    {
+      "client": "s00000",
+      "seq": 106,
+      "scalar": 2840,
+      "batched": 1044
+    },
+    {
+      "client": "s00000",
+      "seq": 107,
+      "scalar": 2606,
+      "batched": 10678
+    },
+    {
+      "client": "s00000",
+      "seq": 108,
+      "scalar": 1362,
+      "batched": 5234
+    },
+    {
+      "client": "s00000",
+      "seq": 109,
+      "scalar": 1710,
+      "batched": 2081
+    },
+    {
+      "client": "s00000",
+      "seq": 110,
+      "scalar": 3508,
+      "batched": 9576
+    },
+    {
+      "client": "s00000",
+      "seq": 111,
+      "scalar": 1636,
+      "batched": 1878
+    },
+    {
+      "client": "s00000",
+      "seq": 112,
+      "scalar": 1454,
+      "batched": 1362
+    },
+    {
+      "client": "s00000",
+      "seq": 113,
+      "scalar": 4433,
+      "batched": 1710
+    }
+  ],
+  "conflicts": [],
+  "coverage": {
+    "s00000": {
+      "scalar": 425,
+      "batched": 425,
+      "first_scalar": 1,
+      "first_batched": 1,
+      "missing_real_scalar": [],
+      "missing_real_batched": []
+    },
+    "s00001": {
+      "scalar": 425,
+      "batched": 425,
+      "first_scalar": 1,
+      "first_batched": 1,
+      "missing_real_scalar": [],
+      "missing_real_batched": []
+    },
+    "s00002": {
+      "scalar": 425,
+      "batched": 425,
+      "first_scalar": 1,
+      "first_batched": 1,
+      "missing_real_scalar": [],
+      "missing_real_batched": []
+    },
+    "s00003": {
+      "scalar": 425,
+      "batched": 425,
+      "first_scalar": 1,
+      "first_batched": 1,
+      "missing_real_scalar": [],
+      "missing_real_batched": []
+    }
+  },
+  "validated": false
+}

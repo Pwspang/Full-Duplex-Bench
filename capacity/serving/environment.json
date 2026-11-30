@@ -1,0 +1,22 @@
+{
+  "python": "3.12.3",
+  "packages": {
+    "vllm": "0.34.0",
+    "torch": "2.14.0+cu130",
+    "transformers": "5.22.2",
+    "numpy": "2.3.5",
+    "psutil": "7.2.2"
+  },
+  "input_sha256": "f283c3204f4cabaaea525da68795947abed974b32c0c7d059ca8a29ccac30fe8",
+  "cached_hf_snapshots": {
+    "models--nvidia--NVIDIA-NemotronLabs-VoiceChat-11B": [
+      "443794ea956ef0065f001967ffd00e77f519cb39"
+    ],
+    "models--nvidia--NVIDIA-Nemotron-Nano-9B-v2": [
+      "6533e8de2c68e4536bf7c411d7a3ce5734111476"
+    ]
+  },
+  "haru_download_commits": [
+    "8d6e83bcd3701a76fc27a764965665da1df7da78"
+  ]
+}

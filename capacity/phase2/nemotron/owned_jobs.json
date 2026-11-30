@@ -1,0 +1,12 @@
+{
+  "cluster": "ccds-ai",
+  "node": "node07",
+  "gpu_jobs": {"73957": "B1 then B2", "73958": "B3 then B4"},
+  "cpu_jobs": {"73959": "B1/B2 clients", "73960": "B3/B4 clients"},
+  "gpu_uuids": {
+    "B1/B2": "23e34029-4dde-79d6-64c5-9edee8296fdd",
+    "B3/B4": "bf8918ac-9895-2d77-4c95-c4cc2f546724"
+  },
+  "submitted_by_this_worker": true,
+  "max_simultaneous_gpus": 2
+}

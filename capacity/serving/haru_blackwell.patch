@@ -1,0 +1,11 @@
+--- a/vllm_omni/model_executor/models/haru/codec_triton/kernels.py
++++ b/vllm_omni/model_executor/models/haru/codec_triton/kernels.py
+@@ -523,7 +523,7 @@
+         BO=bo,
+         BK=bk,
+         num_warps=8,
+-        num_stages=3,
++        num_stages=1,  # RTX PRO 6000: 99 KiB shared-memory limit
+     )
+ 
+ 

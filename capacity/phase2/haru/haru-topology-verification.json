@@ -1,0 +1,17 @@
+{
+  "physical_cores": {
+    "b12_server_allocation": 32,
+    "b12_client": 32,
+    "b3_server_allocation": 32,
+    "b3_client": 32
+  },
+  "intersections": {
+    "b12_server_allocation vs b12_client": [],
+    "b12_server_allocation vs b3_server_allocation": [],
+    "b12_server_allocation vs b3_client": [],
+    "b12_client vs b3_server_allocation": [],
+    "b12_client vs b3_client": [],
+    "b3_server_allocation vs b3_client": []
+  },
+  "all_disjoint": true
+}

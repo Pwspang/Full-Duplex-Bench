@@ -1,0 +1,642 @@
+{
+  "profile_mode": "49 Hz Python-only nonblocking subprocess sampling",
+  "thinker_pid": 149444,
+  "anchor_monotonic_ns": 797223979816173,
+  "method": "Process-marker B bursts reconstruct stack snapshots; percentages are sample frequencies, not exclusive CPU/GPU durations; central session ages 12..58 seconds.",
+  "measurements": [
+    {
+      "N": 1,
+      "run_dir": "/export/home4/wspang/fdb/capacity_runs/phase2/nemotron-b4/profile-child-python-n1",
+      "profiler_window_us": [
+        300008019.473,
+        346008019.473
+      ],
+      "window_s": 46.0,
+      "main_thread_id": 23456246485312,
+      "main_snapshots": 2086,
+      "expected_snapshots_at_49hz": 2254.0,
+      "step_snapshots": 642,
+      "step_sample_percent": 30.77660594439118,
+      "category_step_sample_percent": {
+        "sampler": 35.981308411214954,
+        "language_model_backbone": 14.797507788161994,
+        "cudagraph_replay": 12.461059190031152,
+        "run_preprocess": 37.53894080996885,
+        "perception_stable_frames": 36.60436137071651,
+        "perception_encoder": 33.8006230529595,
+        "preprocess_duplex": 37.07165109034268,
+        "postprocess": 0.778816199376947
+      },
+      "top_step_leaves": [
+        {
+          "name": "NemotronVoiceChatThinkerForConditionalGeneration.sample",
+          "file": "/export/home4/wspang/fdb/vllm-omni-cap/vllm_omni/model_executor/models/nemotron_voicechat/nemotron_voicechat_thinker.py",
+          "line": 595,
+          "samples": 231,
+          "step_sample_percent": 35.981308411214954
+        },
+        {
+          "name": "Module._call_impl",
+          "file": "/export/home4/wspang/fdb/omni-venv/lib/python3.12/site-packages/torch/nn/modules/module.py",
+          "line": 1794,
+          "samples": 19,
+          "step_sample_percent": 2.959501557632399
+        },
+        {
+          "name": "pad",
+          "file": "/export/home4/wspang/fdb/omni-venv/lib/python3.12/site-packages/torch/nn/functional.py",
+          "line": 5849,
+          "samples": 16,
+          "step_sample_percent": 2.4922118380062304
+        },
+        {
+          "name": "MultiHeadAttention.forward_attention",
+          "file": "/export/home4/wspang/fdb/vllm-omni-cap/vllm_omni/model_executor/models/nemotron_voicechat/nemo_vendored/asr/multi_head_attention.py",
+          "line": 126,
+          "samples": 12,
+          "step_sample_percent": 1.8691588785046729
+        },
+        {
+          "name": "Linear.forward",
+          "file": "/export/home4/wspang/fdb/omni-venv/lib/python3.12/site-packages/torch/nn/modules/linear.py",
+          "line": 134,
+          "samples": 12,
+          "step_sample_percent": 1.8691588785046729
+        },
+        {
+          "name": "layer_norm",
+          "file": "/export/home4/wspang/fdb/omni-venv/lib/python3.12/site-packages/torch/nn/functional.py",
+          "line": 2993,
+          "samples": 12,
+          "step_sample_percent": 1.8691588785046729
+        },
+        {
+          "name": "RelPositionMultiHeadAttention.forward",
+          "file": "/export/home4/wspang/fdb/vllm-omni-cap/vllm_omni/model_executor/models/nemotron_voicechat/nemo_vendored/asr/multi_head_attention.py",
+          "line": 336,
+          "samples": 12,
+          "step_sample_percent": 1.8691588785046729
+        },
+        {
+          "name": "MultiHeadAttention.forward_attention",
+          "file": "/export/home4/wspang/fdb/vllm-omni-cap/vllm_omni/model_executor/models/nemotron_voicechat/nemo_vendored/asr/multi_head_attention.py",
+          "line": 125,
+          "samples": 11,
+          "step_sample_percent": 1.7133956386292835
+        },
+        {
+          "name": "glu",
+          "file": "/export/home4/wspang/fdb/omni-venv/lib/python3.12/site-packages/torch/nn/functional.py",
+          "line": 1815,
+          "samples": 8,
+          "step_sample_percent": 1.2461059190031152
+        },
+        {
+          "name": "ConformerConvolution.forward",
+          "file": "/export/home4/wspang/fdb/vllm-omni-cap/vllm_omni/model_executor/models/nemotron_voicechat/nemo_vendored/asr/conformer_modules.py",
+          "line": 329,
+          "samples": 8,
+          "step_sample_percent": 1.2461059190031152
+        },
+        {
+          "name": "RelPositionMultiHeadAttention.forward",
+          "file": "/export/home4/wspang/fdb/vllm-omni-cap/vllm_omni/model_executor/models/nemotron_voicechat/nemo_vendored/asr/multi_head_attention.py",
+          "line": 290,
+          "samples": 7,
+          "step_sample_percent": 1.0903426791277258
+        },
+        {
+          "name": "MultiHeadAttention.update_cache",
+          "file": "/export/home4/wspang/fdb/vllm-omni-cap/vllm_omni/model_executor/models/nemotron_voicechat/nemo_vendored/asr/multi_head_attention.py",
+          "line": 196,
+          "samples": 7,
+          "step_sample_percent": 1.0903426791277258
+        },
+        {
+          "name": "RelPositionMultiHeadAttention.forward",
+          "file": "/export/home4/wspang/fdb/vllm-omni-cap/vllm_omni/model_executor/models/nemotron_voicechat/nemo_vendored/asr/multi_head_attention.py",
+          "line": 301,
+          "samples": 7,
+          "step_sample_percent": 1.0903426791277258
+        },
+        {
+          "name": "NemotronHModel.forward",
+          "file": "/export/home4/wspang/fdb/omni-venv/lib/python3.12/site-packages/vllm/model_executor/models/nemotron_h.py",
+          "line": 625,
+          "samples": 6,
+          "step_sample_percent": 0.9345794392523364
+        },
+        {
+          "name": "OpOverloadPacket.__call__",
+          "file": "/export/home4/wspang/fdb/omni-venv/lib/python3.12/site-packages/torch/_ops.py",
+          "line": 1350,
+          "samples": 6,
+          "step_sample_percent": 0.9345794392523364
+        },
+        {
+          "name": "step_eplb_after.<locals>.decorator.<locals>.wrapper",
+          "file": "/export/home4/wspang/fdb/omni-venv/lib/python3.12/site-packages/vllm/v1/worker/gpu/eplb_utils.py",
+          "line": 57,
+          "samples": 6,
+          "step_sample_percent": 0.9345794392523364
+        },
+        {
+          "name": "_register_overrides_from_graph.<locals>.eager_router",
+          "file": "/export/home4/wspang/fdb/omni-venv/lib/python3.12/site-packages/torch/_native/registry.py",
+          "line": 958,
+          "samples": 5,
+          "step_sample_percent": 0.778816199376947
+        },
+        {
+          "name": "KernelInterface.__getitem__.<locals>.<lambda>",
+          "file": "/export/home4/wspang/fdb/omni-venv/lib/python3.12/site-packages/triton/runtime/jit.py",
+          "line": 374,
+          "samples": 5,
+          "step_sample_percent": 0.778816199376947
+        },
+        {
+          "name": "dynamic_func",
+          "file": "<string>",
+          "line": 4,
+          "samples": 5,
+          "step_sample_percent": 0.778816199376947
+        },
+        {
+          "name": "MambaHybridModelState.add_request",
+          "file": "/export/home4/wspang/fdb/omni-venv/lib/python3.12/site-packages/vllm/v1/worker/gpu/model_states/mamba_hybrid.py",
+          "line": 126,
+          "samples": 4,
+          "step_sample_percent": 0.6230529595015576
+        }
+      ],
+      "top_all_main_leaves": [
+        {
+          "name": "Condition.wait",
+          "file": "/usr/lib/python3.12/threading.py",
+          "line": 355,
+          "samples": 1379
+        },
+        {
+          "name": "NemotronVoiceChatThinkerForConditionalGeneration.sample",
+          "file": "/export/home4/wspang/fdb/vllm-omni-cap/vllm_omni/model_executor/models/nemotron_voicechat/nemotron_voicechat_thinker.py",
+          "line": 595,
+          "samples": 231
+        },
+        {
+          "name": "Module._call_impl",
+          "file": "/export/home4/wspang/fdb/omni-venv/lib/python3.12/site-packages/torch/nn/modules/module.py",
+          "line": 1794,
+          "samples": 22
+        },
+        {
+          "name": "Linear.forward",
+          "file": "/export/home4/wspang/fdb/omni-venv/lib/python3.12/site-packages/torch/nn/modules/linear.py",
+          "line": 134,
+          "samples": 18
+        },
+        {
+          "name": "pad",
+          "file": "/export/home4/wspang/fdb/omni-venv/lib/python3.12/site-packages/torch/nn/functional.py",
+          "line": 5849,
+          "samples": 17
+        }
+      ],
+      "thinker_steps": {
+        "step_p50_ms": 31.144131,
+        "step_p95_ms": 31.82267,
+        "rows_p50": 1.0,
+        "rows_p95": 1.0,
+        "steps": 625,
+        "by_rows": {
+          "1": {
+            "steps": 625,
+            "step_p50_ms": 31.144131,
+            "step_p95_ms": 31.82267
+          }
+        },
+        "longest_steps": [
+          {
+            "age_s": 34.802400883,
+            "duration_ms": 32.429832,
+            "rows": 1
+          },
+          {
+            "age_s": 32.561572355,
+            "duration_ms": 32.352281,
+            "rows": 1
+          },
+          {
+            "age_s": 54.002265031,
+            "duration_ms": 32.244269,
+            "rows": 1
+          },
+          {
+            "age_s": 14.801433645,
+            "duration_ms": 32.237878,
+            "rows": 1
+          },
+          {
+            "age_s": 55.20172406,
+            "duration_ms": 32.161257,
+            "rows": 1
+          }
+        ]
+      },
+      "thread_cpu": {
+        "main_p50": 37.49986749026864,
+        "main_p95": 50.000583881902344,
+        "total_p50": 40.000664711155835,
+        "total_p95": 54.99985728913935,
+        "top_threads": [
+          {
+            "pid": 149444,
+            "tid": 149444,
+            "mean_cpu_pct": 38.799991260523846,
+            "p95_cpu_pct": 50.000583881902344
+          },
+          {
+            "pid": 149444,
+            "tid": 149548,
+            "mean_cpu_pct": 0.4200009112499023,
+            "p95_cpu_pct": 4.999991426265611
+          },
+          {
+            "pid": 149444,
+            "tid": 149628,
+            "mean_cpu_pct": 0.2399998302385349,
+            "p95_cpu_pct": 0.0
+          },
+          {
+            "pid": 149444,
+            "tid": 149549,
+            "mean_cpu_pct": 0.16000120323586345,
+            "p95_cpu_pct": 0.0
+          },
+          {
+            "pid": 149444,
+            "tid": 149547,
+            "mean_cpu_pct": 0.12000014640548823,
+            "p95_cpu_pct": 0.0
+          },
+          {
+            "pid": 149444,
+            "tid": 149627,
+            "mean_cpu_pct": 0.09999878483363861,
+            "p95_cpu_pct": 0.0
+          },
+          {
+            "pid": 149444,
+            "tid": 150115,
+            "mean_cpu_pct": 0.08000089640236478,
+            "p95_cpu_pct": 0.0
+          },
+          {
+            "pid": 149444,
+            "tid": 149631,
+            "mean_cpu_pct": 0.08000067151645893,
+            "p95_cpu_pct": 0.0
+          },
+          {
+            "pid": 149444,
+            "tid": 149538,
+            "mean_cpu_pct": 0.07999988450944698,
+            "p95_cpu_pct": 0.0
+          },
+          {
+            "pid": 149444,
+            "tid": 149508,
+            "mean_cpu_pct": 0.06000126393699375,
+            "p95_cpu_pct": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "N": 4,
+      "run_dir": "/export/home4/wspang/fdb/capacity_runs/phase2/nemotron-b4/profile-child-python-n4",
+      "profiler_window_us": [
+        378750256.161,
+        424750256.161
+      ],
+      "window_s": 46.0,
+      "main_thread_id": 23456246485312,
+      "main_snapshots": 1623,
+      "expected_snapshots_at_49hz": 2254.0,
+      "step_snapshots": 1435,
+      "step_sample_percent": 88.41651263093037,
+      "category_step_sample_percent": {
+        "run_preprocess": 56.86411149825784,
+        "perception_stable_frames": 55.88850174216028,
+        "perception_encoder": 51.637630662020904,
+        "preprocess_duplex": 56.724738675958186,
+        "language_model_backbone": 8.501742160278745,
+        "cudagraph_replay": 6.620209059233449,
+        "sampler": 26.480836236933797,
+        "postprocess": 0.627177700348432
+      },
+      "top_step_leaves": [
+        {
+          "name": "NemotronVoiceChatThinkerForConditionalGeneration.sample",
+          "file": "/export/home4/wspang/fdb/vllm-omni-cap/vllm_omni/model_executor/models/nemotron_voicechat/nemotron_voicechat_thinker.py",
+          "line": 595,
+          "samples": 374,
+          "step_sample_percent": 26.062717770034844
+        },
+        {
+          "name": "layer_norm",
+          "file": "/export/home4/wspang/fdb/omni-venv/lib/python3.12/site-packages/torch/nn/functional.py",
+          "line": 2993,
+          "samples": 64,
+          "step_sample_percent": 4.45993031358885
+        },
+        {
+          "name": "pad",
+          "file": "/export/home4/wspang/fdb/omni-venv/lib/python3.12/site-packages/torch/nn/functional.py",
+          "line": 5849,
+          "samples": 55,
+          "step_sample_percent": 3.832752613240418
+        },
+        {
+          "name": "Module._call_impl",
+          "file": "/export/home4/wspang/fdb/omni-venv/lib/python3.12/site-packages/torch/nn/modules/module.py",
+          "line": 1794,
+          "samples": 41,
+          "step_sample_percent": 2.857142857142857
+        },
+        {
+          "name": "MultiHeadAttention.forward_attention",
+          "file": "/export/home4/wspang/fdb/vllm-omni-cap/vllm_omni/model_executor/models/nemotron_voicechat/nemo_vendored/asr/multi_head_attention.py",
+          "line": 125,
+          "samples": 40,
+          "step_sample_percent": 2.7874564459930316
+        },
+        {
+          "name": "MultiHeadAttention.forward_attention",
+          "file": "/export/home4/wspang/fdb/vllm-omni-cap/vllm_omni/model_executor/models/nemotron_voicechat/nemo_vendored/asr/multi_head_attention.py",
+          "line": 126,
+          "samples": 35,
+          "step_sample_percent": 2.4390243902439024
+        },
+        {
+          "name": "RelPositionMultiHeadAttention.forward",
+          "file": "/export/home4/wspang/fdb/vllm-omni-cap/vllm_omni/model_executor/models/nemotron_voicechat/nemo_vendored/asr/multi_head_attention.py",
+          "line": 301,
+          "samples": 30,
+          "step_sample_percent": 2.0905923344947737
+        },
+        {
+          "name": "ConformerConvolution.forward",
+          "file": "/export/home4/wspang/fdb/vllm-omni-cap/vllm_omni/model_executor/models/nemotron_voicechat/nemo_vendored/asr/conformer_modules.py",
+          "line": 329,
+          "samples": 28,
+          "step_sample_percent": 1.951219512195122
+        },
+        {
+          "name": "RelPositionMultiHeadAttention.forward",
+          "file": "/export/home4/wspang/fdb/vllm-omni-cap/vllm_omni/model_executor/models/nemotron_voicechat/nemo_vendored/asr/multi_head_attention.py",
+          "line": 336,
+          "samples": 25,
+          "step_sample_percent": 1.7421602787456445
+        },
+        {
+          "name": "Module._wrapped_call_impl",
+          "file": "/export/home4/wspang/fdb/omni-venv/lib/python3.12/site-packages/torch/nn/modules/module.py",
+          "line": 1783,
+          "samples": 24,
+          "step_sample_percent": 1.6724738675958188
+        },
+        {
+          "name": "ConformerLayer.forward",
+          "file": "/export/home4/wspang/fdb/vllm-omni-cap/vllm_omni/model_executor/models/nemotron_voicechat/nemo_vendored/asr/conformer_modules.py",
+          "line": 211,
+          "samples": 24,
+          "step_sample_percent": 1.6724738675958188
+        },
+        {
+          "name": "MultiHeadAttention.update_cache",
+          "file": "/export/home4/wspang/fdb/vllm-omni-cap/vllm_omni/model_executor/models/nemotron_voicechat/nemo_vendored/asr/multi_head_attention.py",
+          "line": 196,
+          "samples": 22,
+          "step_sample_percent": 1.5331010452961673
+        },
+        {
+          "name": "ConformerLayer.forward",
+          "file": "/export/home4/wspang/fdb/vllm-omni-cap/vllm_omni/model_executor/models/nemotron_voicechat/nemo_vendored/asr/conformer_modules.py",
+          "line": 175,
+          "samples": 21,
+          "step_sample_percent": 1.4634146341463414
+        },
+        {
+          "name": "glu",
+          "file": "/export/home4/wspang/fdb/omni-venv/lib/python3.12/site-packages/torch/nn/functional.py",
+          "line": 1815,
+          "samples": 18,
+          "step_sample_percent": 1.254355400696864
+        },
+        {
+          "name": "Linear.forward",
+          "file": "/export/home4/wspang/fdb/omni-venv/lib/python3.12/site-packages/torch/nn/modules/linear.py",
+          "line": 134,
+          "samples": 17,
+          "step_sample_percent": 1.1846689895470384
+        },
+        {
+          "name": "MultiHeadAttention.update_cache",
+          "file": "/export/home4/wspang/fdb/vllm-omni-cap/vllm_omni/model_executor/models/nemotron_voicechat/nemo_vendored/asr/multi_head_attention.py",
+          "line": 194,
+          "samples": 14,
+          "step_sample_percent": 0.975609756097561
+        },
+        {
+          "name": "ConformerLayer.forward",
+          "file": "/export/home4/wspang/fdb/vllm-omni-cap/vllm_omni/model_executor/models/nemotron_voicechat/nemo_vendored/asr/conformer_modules.py",
+          "line": 190,
+          "samples": 13,
+          "step_sample_percent": 0.9059233449477352
+        },
+        {
+          "name": "ConformerLayer.forward",
+          "file": "/export/home4/wspang/fdb/vllm-omni-cap/vllm_omni/model_executor/models/nemotron_voicechat/nemo_vendored/asr/conformer_modules.py",
+          "line": 207,
+          "samples": 13,
+          "step_sample_percent": 0.9059233449477352
+        },
+        {
+          "name": "MultiHeadAttention.forward_attention",
+          "file": "/export/home4/wspang/fdb/vllm-omni-cap/vllm_omni/model_executor/models/nemotron_voicechat/nemo_vendored/asr/multi_head_attention.py",
+          "line": 131,
+          "samples": 13,
+          "step_sample_percent": 0.9059233449477352
+        },
+        {
+          "name": "Tensor.split",
+          "file": "/export/home4/wspang/fdb/omni-venv/lib/python3.12/site-packages/torch/_tensor.py",
+          "line": 1069,
+          "samples": 13,
+          "step_sample_percent": 0.9059233449477352
+        }
+      ],
+      "top_all_main_leaves": [
+        {
+          "name": "NemotronVoiceChatThinkerForConditionalGeneration.sample",
+          "file": "/export/home4/wspang/fdb/vllm-omni-cap/vllm_omni/model_executor/models/nemotron_voicechat/nemotron_voicechat_thinker.py",
+          "line": 595,
+          "samples": 374
+        },
+        {
+          "name": "layer_norm",
+          "file": "/export/home4/wspang/fdb/omni-venv/lib/python3.12/site-packages/torch/nn/functional.py",
+          "line": 2993,
+          "samples": 74
+        },
+        {
+          "name": "Module._call_impl",
+          "file": "/export/home4/wspang/fdb/omni-venv/lib/python3.12/site-packages/torch/nn/modules/module.py",
+          "line": 1794,
+          "samples": 62
+        },
+        {
+          "name": "pad",
+          "file": "/export/home4/wspang/fdb/omni-venv/lib/python3.12/site-packages/torch/nn/functional.py",
+          "line": 5849,
+          "samples": 56
+        },
+        {
+          "name": "MultiHeadAttention.forward_attention",
+          "file": "/export/home4/wspang/fdb/vllm-omni-cap/vllm_omni/model_executor/models/nemotron_voicechat/nemo_vendored/asr/multi_head_attention.py",
+          "line": 125,
+          "samples": 40
+        }
+      ],
+      "thinker_steps": {
+        "step_p50_ms": 58.933647,
+        "step_p95_ms": 73.25037185000001,
+        "rows_p50": 3.0,
+        "rows_p95": 4.0,
+        "steps": 858,
+        "by_rows": {
+          "1": {
+            "steps": 202,
+            "step_p50_ms": 31.2341075,
+            "step_p95_ms": 32.4314538
+          },
+          "2": {
+            "steps": 62,
+            "step_p50_ms": 45.275968,
+            "step_p95_ms": 48.0292708
+          },
+          "3": {
+            "steps": 202,
+            "step_p50_ms": 58.253907,
+            "step_p95_ms": 59.71838485
+          },
+          "4": {
+            "steps": 392,
+            "step_p50_ms": 71.638877,
+            "step_p95_ms": 73.701973
+          }
+        },
+        "longest_steps": [
+          {
+            "age_s": 52.010049544,
+            "duration_ms": 74.979585,
+            "rows": 4
+          },
+          {
+            "age_s": 53.204319363,
+            "duration_ms": 74.693141,
+            "rows": 4
+          },
+          {
+            "age_s": 56.643436959,
+            "duration_ms": 74.514978,
+            "rows": 4
+          },
+          {
+            "age_s": 58.250806108,
+            "duration_ms": 74.382946,
+            "rows": 4
+          },
+          {
+            "age_s": 13.045699489,
+            "duration_ms": 74.343785,
+            "rows": 4
+          }
+        ]
+      },
+      "thread_cpu": {
+        "main_p50": 97.50021479283281,
+        "main_p95": 104.99903509377344,
+        "total_p50": 100.0004622521443,
+        "total_p95": 110.00058380061904,
+        "top_threads": [
+          {
+            "pid": 149444,
+            "tid": 149444,
+            "mean_cpu_pct": 97.46001289503099,
+            "p95_cpu_pct": 104.99903509377344
+          },
+          {
+            "pid": 149444,
+            "tid": 149548,
+            "mean_cpu_pct": 0.9999986854993453,
+            "p95_cpu_pct": 5.000076026182108
+          },
+          {
+            "pid": 149444,
+            "tid": 149628,
+            "mean_cpu_pct": 0.4200045288740096,
+            "p95_cpu_pct": 5.0000297627239725
+          },
+          {
+            "pid": 149444,
+            "tid": 149549,
+            "mean_cpu_pct": 0.40000089554977114,
+            "p95_cpu_pct": 4.9999845888163765
+          },
+          {
+            "pid": 149444,
+            "tid": 149627,
+            "mean_cpu_pct": 0.26000233038859233,
+            "p95_cpu_pct": 2.7499053345087767
+          },
+          {
+            "pid": 149444,
+            "tid": 149631,
+            "mean_cpu_pct": 0.159994864978495,
+            "p95_cpu_pct": 0.0
+          },
+          {
+            "pid": 149444,
+            "tid": 149547,
+            "mean_cpu_pct": 0.12000320508590283,
+            "p95_cpu_pct": 0.0
+          },
+          {
+            "pid": 149444,
+            "tid": 150115,
+            "mean_cpu_pct": 0.1000014373248892,
+            "p95_cpu_pct": 0.0
+          },
+          {
+            "pid": 149444,
+            "tid": 149528,
+            "mean_cpu_pct": 0.060001692617214296,
+            "p95_cpu_pct": 0.0
+          },
+          {
+            "pid": 149444,
+            "tid": 149538,
+            "mean_cpu_pct": 0.06000144651803386,
+            "p95_cpu_pct": 0.0
+          }
+        ]
+      }
+    }
+  ],
+  "source_sha256": {
+    "worker_v2/model_states/omni_model_state.py": "01d2daca38470b6be76989c568bafabaae85a7916f788f5900242ef557c3e1a9",
+    "worker_v2/omni_model_runner.py": "7197eb930fcb68a22735f03611ae5c69d79a4036c84e2b8f7756f9699cd5ddcf",
+    "model_executor/models/nemotron_voicechat/nemotron_voicechat_thinker.py": "a97a02125ffdcedfc3b67e3addc6b9220481b1d0d8bc1312850c3f7b24bd5467"
+  }
+}

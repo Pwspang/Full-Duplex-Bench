@@ -1,0 +1,22 @@
+{
+  "files": {
+    "vllm_omni/engine/stage_engine_core_proc.py": {
+      "expected": "791813c012d5df6ace4dd854efe1be8a0f810ebea21a74859721f96bc0265d70",
+      "actual": "791813c012d5df6ace4dd854efe1be8a0f810ebea21a74859721f96bc0265d70"
+    },
+    "vllm_omni/model_executor/models/nemotron_voicechat/nemotron_voicechat_thinker.py": {
+      "expected": "a97a02125ffdcedfc3b67e3addc6b9220481b1d0d8bc1312850c3f7b24bd5467",
+      "actual": "a97a02125ffdcedfc3b67e3addc6b9220481b1d0d8bc1312850c3f7b24bd5467"
+    },
+    "vllm_omni/worker_v2/omni_model_runner.py": {
+      "expected": "7197eb930fcb68a22735f03611ae5c69d79a4036c84e2b8f7756f9699cd5ddcf",
+      "actual": "7197eb930fcb68a22735f03611ae5c69d79a4036c84e2b8f7756f9699cd5ddcf"
+    },
+    "vllm_omni/worker_v2/model_states/omni_model_state.py": {
+      "expected": "01d2daca38470b6be76989c568bafabaae85a7916f788f5900242ef557c3e1a9",
+      "actual": "01d2daca38470b6be76989c568bafabaae85a7916f788f5900242ef557c3e1a9"
+    }
+  },
+  "cap_bound_removed": true,
+  "all_matched": true
+}

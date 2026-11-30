@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+set -euo pipefail
+if [[ ${1:-} == -m && ${2:-} == vllm_omni.entrypoints.cli.main ]]; then
+    exec "$HOME/fdb/omni-venv/bin/python" "$HOME/fdb/capacity/phase2/nemotron/launch_profile.py" "$@"
+fi
+exec "$HOME/fdb/omni-venv/bin/python" "$@"

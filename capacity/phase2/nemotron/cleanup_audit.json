@@ -1,0 +1,14 @@
+{
+  "utc_wall_ns": 1795800540266032676,
+  "node": "node07",
+  "owned_gpu_jobs": [
+    73957,
+    73958
+  ],
+  "owned_cpu_jobs": [
+    73959,
+    73960
+  ],
+  "remaining_owned_processes": [],
+  "remaining_count": 0
+}

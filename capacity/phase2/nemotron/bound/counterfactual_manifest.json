@@ -1,0 +1,18 @@
+{
+  "vllm_omni/worker_v2/model_states/omni_model_state.py": {
+    "before_sha256": "01d2daca38470b6be76989c568bafabaae85a7916f788f5900242ef557c3e1a9",
+    "after_sha256": "64efa1360f6fa76a5ebc11e121d1d11a2f99b4ffd592d774603b184051669abe"
+  },
+  "vllm_omni/model_executor/models/nemotron_voicechat/nemotron_voicechat_thinker.py": {
+    "before_sha256": "1b9893f70873a612ea88cad5e04a8aae12e99a3719c8a50567777f52ab84dc74",
+    "after_sha256": "04f067d8ba4a39136a4faa53ed182bb836fc700b58c6b622ccb8605cb2cf4643"
+  },
+  "vllm_omni/engine/stage_engine_core_proc.py": {
+    "before_sha256": "7b47be9fa9e6cbf23c2fac8eb7dcd880527453401d14b43cefe32293d18b9ab1",
+    "after_sha256": "bd7f9e64be82dbe085a769aa69c4f34714242d449102d2c1b061723b219c171c"
+  },
+  "vllm_omni/cap_bound.py": {
+    "before_sha256": "c67a009a368ea589601a508ef3b0f9072668b835d534bb6047c40bc3ef3c9d17",
+    "after_sha256": "8493e02184b5af24f942cd066bec648ddd804446c906327d9d2854c6ac165399"
+  }
+}

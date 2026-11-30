@@ -1,0 +1,122 @@
+[
+  {
+    "cores": 4,
+    "sessions": 16,
+    "exitcode": 0,
+    "send_lateness_ms": {
+      "p50": 0.47228000000000003,
+      "p99": 1.7103030400000003,
+      "max": 6.634647
+    },
+    "cpu_seconds": 7.006758714,
+    "elapsed_seconds": 63.65861235558987,
+    "cpu_percent": 11.006772618386703,
+    "processes": 4,
+    "valid_client": true
+  },
+  {
+    "cores": 4,
+    "sessions": 64,
+    "exitcode": 0,
+    "send_lateness_ms": {
+      "p50": 0.3508525,
+      "p99": 1.53086012,
+      "max": 7.512424
+    },
+    "cpu_seconds": 20.479535909,
+    "elapsed_seconds": 63.63972472772002,
+    "cpu_percent": 32.180428178501494,
+    "processes": 4,
+    "valid_client": true
+  },
+  {
+    "cores": 4,
+    "sessions": 128,
+    "exitcode": 0,
+    "send_lateness_ms": {
+      "p50": 0.33951149999999997,
+      "p99": 1.3927148199999997,
+      "max": 12.675773
+    },
+    "cpu_seconds": 36.746563091,
+    "elapsed_seconds": 63.645695596933365,
+    "cpu_percent": 57.7361324223952,
+    "processes": 4,
+    "valid_client": true
+  },
+  {
+    "cores": 4,
+    "sessions": 256,
+    "exitcode": 0,
+    "send_lateness_ms": {
+      "p50": 0.3065875,
+      "p99": 1.4554567300000008,
+      "max": 9.340175
+    },
+    "cpu_seconds": 65.897965927,
+    "elapsed_seconds": 63.65697453171015,
+    "cpu_percent": 103.52041769464479,
+    "processes": 4,
+    "valid_client": true
+  },
+  {
+    "cores": 8,
+    "sessions": 16,
+    "exitcode": 0,
+    "send_lateness_ms": {
+      "p50": 0.41449250000000004,
+      "p99": 1.7301973700000002,
+      "max": 11.420704
+    },
+    "cpu_seconds": 7.598236283,
+    "elapsed_seconds": 63.63418807089329,
+    "cpu_percent": 11.940493802694538,
+    "processes": 8,
+    "valid_client": true
+  },
+  {
+    "cores": 8,
+    "sessions": 64,
+    "exitcode": 0,
+    "send_lateness_ms": {
+      "p50": 0.356498,
+      "p99": 1.5238700100000004,
+      "max": 6.002065
+    },
+    "cpu_seconds": 24.009129905,
+    "elapsed_seconds": 63.64473473839462,
+    "cpu_percent": 37.72367031410713,
+    "processes": 8,
+    "valid_client": true
+  },
+  {
+    "cores": 8,
+    "sessions": 128,
+    "exitcode": 0,
+    "send_lateness_ms": {
+      "p50": 0.3431575,
+      "p99": 1.420527409999998,
+      "max": 8.56601
+    },
+    "cpu_seconds": 42.019620308,
+    "elapsed_seconds": 63.66979039646685,
+    "cpu_percent": 65.99616560121697,
+    "processes": 8,
+    "valid_client": true
+  },
+  {
+    "cores": 8,
+    "sessions": 256,
+    "exitcode": 0,
+    "send_lateness_ms": {
+      "p50": 0.337281,
+      "p99": 1.4171222,
+      "max": 9.725951
+    },
+    "cpu_seconds": 75.061097398,
+    "elapsed_seconds": 63.67897770367563,
+    "cpu_percent": 117.87421862720542,
+    "processes": 8,
+    "valid_client": true
+  }
+]

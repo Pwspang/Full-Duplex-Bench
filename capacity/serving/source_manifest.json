@@ -1,0 +1,40 @@
+{
+  "base": "cluster ~/fdb/vllm-omni-fix; isolated source ~/fdb/vllm-omni-cap",
+  "trace_files": [
+    {
+      "path": "vllm_omni/cap_trace.py",
+      "base_sha256": null,
+      "patched_sha256": "ad25de1adf44f15aaef2520d3a49bdb78ca4e237d64baca688b9236f9d5873b4"
+    },
+    {
+      "path": "vllm_omni/engine/stage_engine_core_proc.py",
+      "base_sha256": "dfb7789032f790e56afe5eb2b0b7e45897ccb57a5343be8e211bf6c9485295c6",
+      "patched_sha256": "791813c012d5df6ace4dd854efe1be8a0f810ebea21a74859721f96bc0265d70"
+    },
+    {
+      "path": "vllm_omni/entrypoints/duplex/websocket.py",
+      "base_sha256": "2e29efc04df9f7b46bf7d8a5609e8ef3b2c6bf52f1d4d6f9f950a10a46dfc9cd",
+      "patched_sha256": "fcaf82d28d9e0a30ad897c632170d61d9c4c34b2923b622a6c8673eaaf3c84d1"
+    },
+    {
+      "path": "vllm_omni/entrypoints/duplex/serving.py",
+      "base_sha256": "76ad8e35c4ae5b2c7ff927ceea227ebd47cd59ec71e913284b8ec4f6111da311",
+      "patched_sha256": "273249fa7c7208eb722bb5764f68d94f9c5d7da825e061ec3b414a9af2f411ff"
+    },
+    {
+      "path": "vllm_omni/model_executor/models/nemotron_voicechat/nemotron_voicechat_code2wav.py",
+      "base_sha256": "2704b408c258b1c9d6c4e1e1c37b6435b1f9bb6716737c175fb3c3c02127c91b",
+      "patched_sha256": "e6b9db339c5c080e786e110699b17bbbce52f3255b6538568a02acee5a5b7ea7"
+    },
+    {
+      "path": "vllm_omni/model_executor/models/nemotron_voicechat/nemotron_voicechat_talker.py",
+      "base_sha256": "01f48cdc9aac039c6926314ae6c9cb9565d924ded2c27d5109634a70d1ba4e2e",
+      "patched_sha256": "5f183a2083f8e334bbe494787b23de16cf068d113361d3e8e074ed2ebe46e0d5"
+    }
+  ],
+  "haru_codec": {
+    "path": "vllm_omni/model_executor/models/haru/codec_triton/kernels.py",
+    "base_sha256": "aa62b496d06a5ce55840582762502b44216d9f86d985ae853efb8ca01107e1eb",
+    "patched_sha256": "364fde265a88c4ab3f5b8a77e6380dcd9c719365e46981ef92c6641e3ebb59b9"
+  }
+}

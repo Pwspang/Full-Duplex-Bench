@@ -1,0 +1,52 @@
+{
+  "utc_wall_ns": 1795801628751830687,
+  "node": "node07",
+  "owned_gpu_jobs": [
+    73957,
+    73958
+  ],
+  "owned_cpu_jobs": [
+    73959,
+    73960
+  ],
+  "remaining_owned_processes": [],
+  "remaining_count": 0,
+  "jobs": [
+    {
+      "JobIDRaw": "73957",
+      "State": "CANCELLED by 2030",
+      "ElapsedRaw": "8493",
+      "Start": "2026-11-27T23:07:06",
+      "End": "2026-11-28T01:28:39",
+      "AllocTRES": "billing=40,cpu=40,gres/gpu=1,node=1"
+    },
+    {
+      "JobIDRaw": "73958",
+      "State": "CANCELLED by 2030",
+      "ElapsedRaw": "8473",
+      "Start": "2026-11-27T23:07:06",
+      "End": "2026-11-28T01:28:19",
+      "AllocTRES": "billing=40,cpu=40,gres/gpu=1,node=1"
+    },
+    {
+      "JobIDRaw": "73959",
+      "State": "CANCELLED by 2030",
+      "ElapsedRaw": "8987",
+      "Start": "2026-11-27T23:07:07",
+      "End": "2026-11-28T01:36:54",
+      "AllocTRES": "billing=16,cpu=16,node=1"
+    },
+    {
+      "JobIDRaw": "73960",
+      "State": "CANCELLED by 2030",
+      "ElapsedRaw": "9601",
+      "Start": "2026-11-27T23:07:07",
+      "End": "2026-11-28T01:47:08",
+      "AllocTRES": "billing=16,cpu=16,node=1"
+    }
+  ],
+  "gpu_allocation_hours": 4.712777777777778,
+  "active_owned_jobs": [],
+  "controller_resumed": true,
+  "slurm_display_utc_offset_hours": 8
+}

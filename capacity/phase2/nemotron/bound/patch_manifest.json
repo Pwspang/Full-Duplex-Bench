@@ -1,0 +1,14 @@
+{
+  "vllm_omni/engine/stage_engine_core_proc.py": {
+    "before_sha256": "791813c012d5df6ace4dd854efe1be8a0f810ebea21a74859721f96bc0265d70",
+    "after_sha256": "7b47be9fa9e6cbf23c2fac8eb7dcd880527453401d14b43cefe32293d18b9ab1"
+  },
+  "vllm_omni/model_executor/models/nemotron_voicechat/nemotron_voicechat_thinker.py": {
+    "before_sha256": "a97a02125ffdcedfc3b67e3addc6b9220481b1d0d8bc1312850c3f7b24bd5467",
+    "after_sha256": "1b9893f70873a612ea88cad5e04a8aae12e99a3719c8a50567777f52ab84dc74"
+  },
+  "vllm_omni/worker_v2/omni_model_runner.py": {
+    "before_sha256": "7197eb930fcb68a22735f03611ae5c69d79a4036c84e2b8f7756f9699cd5ddcf",
+    "after_sha256": "6fef4f28b4df69d3f2e9f0f5cea484842082ac7af8367965e2bc6d4c24478938"
+  }
+}

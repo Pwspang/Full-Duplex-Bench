@@ -1,0 +1,299 @@
+--- /dev/null
++++ b/vllm_omni/cap_trace.py
+@@ -0,0 +1,102 @@
++"""Opt-in capacity tracing. One queue and background writer per process."""
++import atexit
++import json
++import os
++import queue
++import threading
++import time
++from pathlib import Path
++
++ENABLED = bool(os.getenv("CAP_TRACE_DIR"))
++_state = None
++
++def _writer(q, path):
++    with open(path, "a", buffering=65536) as f:
++        last = time.monotonic()
++        while True:
++            try:
++                record = q.get(timeout=0.2)
++            except queue.Empty:
++                f.flush()
++                continue
++            if record is None:
++                break
++            f.write(json.dumps(record, separators=(",", ":")) + "\n")
++            if time.monotonic() - last > 0.2:
++                f.flush()
++                last = time.monotonic()
++        f.flush()
++
++def emit(ev, **fields):
++    global _state
++    if not ENABLED:
++        return
++    pid = os.getpid()
++    if _state is None or _state[0] != pid:
++        path = Path(os.environ["CAP_TRACE_DIR"])
++        path.mkdir(parents=True, exist_ok=True)
++        q = queue.SimpleQueue()
++        role = os.getenv("CAP_STAGE_ID", "api")
++        t = threading.Thread(target=_writer, args=(q, path / f"{role}-{pid}.jsonl"), daemon=True)
++        _state = (pid, q, t)
++        t.start()
++        q.put(dict(ts=time.monotonic_ns(), wall_ns=time.time_ns(), ev="anchor", pid=pid))
++        def close():
++            if _state and _state[0] == os.getpid():
++                _state[1].put(None)
++                _state[2].join(timeout=5)
++        atexit.register(close)
++    record = dict(ts=time.monotonic_ns(), ev=ev, pid=pid)
++    record.update(fields)
++    _state[1].put(record)
++
++_BENCH = bool(os.getenv("CAP_BENCH_DIR"))
++_samples = []
++
++def bench_init():
++    if ENABLED:
++        import faulthandler
++        import signal
++        faulthandler.register(signal.SIGUSR2, all_threads=True)
++    if not _BENCH:
++        return
++    import signal
++    def dump(*args):
++        path = Path(os.environ["CAP_BENCH_DIR"])
++        path.mkdir(parents=True, exist_ok=True)
++        dest = path / (os.getenv("CAP_STAGE_ID", "unknown") + "-" + str(os.getpid()) + ".json")
++        dest.write_text(json.dumps(_samples))
++    signal.signal(signal.SIGUSR1, dump)
++    atexit.register(dump)
++
++def bench_step(t0, t1, info):
++    if _BENCH:
++        _samples.append([t0, t1, info.get("rows", 0)])
++
++_pending_frames = []
++_frame_counts = {}
++
++def note_frame(stage, request_id, *, seq=None, count=1, mapping="completion_counter"):
++    """Queue model completions; EngineCore flushes after completed GPU work."""
++    if not ENABLED:
++        return
++    from vllm_omni.engine.duplex.contracts import duplex_session_id_from_request_id
++    sid = duplex_session_id_from_request_id(request_id)
++    if sid is None:
++        return
++    key = (str(stage), request_id)
++    first = _frame_counts.get(key, 0) if seq is None else seq
++    if first < 0:
++        return
++    for k in range(first, first + count):
++        _pending_frames.append(dict(stage=str(stage), sid=sid, seq=k,
++                                    req_id=request_id, seq_mapping=mapping))
++    _frame_counts[key] = first + count
++
++def flush_frames(ts):
++    if not ENABLED:
++        return
++    pending = list(_pending_frames)
++    _pending_frames.clear()
++    for record in pending:
++        emit("frame_done", ts=ts, **record)
+--- a/vllm_omni/engine/stage_engine_core_proc.py
++++ b/vllm_omni/engine/stage_engine_core_proc.py
+@@ -14,6 +14,9 @@
+ import math
+ import os
+ import signal
++import time
++
++from vllm_omni.cap_trace import ENABLED as CAP_ENABLED, emit as cap_emit, _BENCH, bench_init, bench_step, note_frame, flush_frames
+ from typing import Any
+ 
+ import msgspec
+@@ -174,6 +177,7 @@
+     """
+ 
+     def __init__(self, *args: Any, **kwargs: Any) -> None:
++        bench_init()
+         current_omni_platform.prepare_stage_engine()
+         super().__init__(*args, **kwargs)
+         config = self.vllm_config.model_config
+@@ -182,6 +186,43 @@
+         _bind_first_audio_sink(self.model_executor, self.output_queue, self.scheduler)
+         if _bind_native_data_plane_ready_sink(self.model_executor, self.scheduler, self.input_queue):
+             logger.info("Bound native MRv2 connector readiness directly to the scheduler inbox.")
++
++    def step(self):
++        if not (CAP_ENABLED or _BENCH):
++            return super().step()
++        info = {}
++        original = self.scheduler.schedule
++        def schedule(*args, **kwargs):
++            result = original(*args, **kwargs)
++            counts = result.num_scheduled_tokens
++            info.update(rows=len(counts), tokens=sum(counts.values()), req_ids=list(counts))
++            pool = getattr(getattr(self.scheduler, "kv_cache_manager", None), "block_pool", None)
++            if pool is not None:
++                total = getattr(pool, "num_gpu_blocks", None)
++                if total is not None:
++                    info.update(kv_total_blocks=total, kv_used_blocks=total-pool.get_num_free_blocks())
++            return result
++        self.scheduler.schedule = schedule
++        t0 = time.monotonic_ns()
++        result = None
++        try:
++            result = super().step()
++            return result
++        finally:
++            t1 = time.monotonic_ns()
++            self.scheduler.schedule = original
++            if info.get("tokens", 0):
++                bench_step(t0, t1, info)
++                cap_emit("step", stage=os.getenv("CAP_STAGE_ID", "unknown"), t0=t0, t1=t1, **info)
++                if CAP_ENABLED and result is not None:
++                    arches = self.vllm_config.model_config.architectures
++                    if any(("Nemotron" in name and "Thinker" in name) or "Haru" in name for name in arches):
++                        for batch in result[0].values():
++                            for output in batch.outputs:
++                                count = len(output.new_token_ids)
++                                if count:
++                                    note_frame("0", output.request_id, count=count)
++                    flush_frames(t1)
+ 
+     def add_request(self, request: Any, request_wave: int = 0) -> None:
+         """Validate native input before admitting the request to the scheduler."""
+@@ -307,6 +348,7 @@
+             later stage only after the earlier stages are ready, which can
+             exceed vLLM's fixed 5-minute wait.
+         """
++        os.environ["CAP_STAGE_ID"] = str(omni_stage_id)
+         signal_callback: SignalCallback | None = None
+         vllm_config: VllmConfig = kwargs["vllm_config"]
+         if logging_config := getattr(vllm_config, "logging_config", None):
+--- a/vllm_omni/entrypoints/duplex/serving.py
++++ b/vllm_omni/entrypoints/duplex/serving.py
+@@ -264,6 +264,7 @@
+         except (TypeError, ValueError) as exc:
+             await send_json(envelope.error_payload("invalid_session_config", str(exc)))
+             return None
++        websocket.scope["cap_sid"] = handle.session_id
+         attachment_send, attachment_close = attachment_callbacks(websocket)
+         # The registry keeps the engine lease generation each attachment is
+         # serving, so every detach is fenced on the dropped connection's own
+@@ -370,6 +371,7 @@
+         # concurrent resume adopts its own, newer generation into it.
+         lease_generation = handle.lease_generation
+ 
++        websocket.scope["cap_sid"] = handle.session_id
+         attachment_send, attachment_close = attachment_callbacks(websocket)
+ 
+         def activation_payload_factory(token: ResumeToken, generation: int) -> dict[str, object]:
+--- a/vllm_omni/entrypoints/duplex/websocket.py
++++ b/vllm_omni/entrypoints/duplex/websocket.py
+@@ -10,6 +10,9 @@
+ from __future__ import annotations
+ 
+ import asyncio
++import json
++
++from vllm_omni.cap_trace import ENABLED as CAP_ENABLED, emit as cap_emit
+ from collections.abc import Awaitable, Callable
+ from contextlib import suppress
+ 
+@@ -25,13 +28,31 @@
+ async def receive_text_with_timeout(websocket: WebSocket, timeout_s: float | None) -> str | None:
+     """Receive one text frame; ``None`` on idle timeout. Disconnects propagate."""
+     if timeout_s is None or timeout_s <= 0:
+-        return await websocket.receive_text()
++        raw = await websocket.receive_text()
++        _cap_recv(websocket, raw)
++        return raw
+     try:
+-        return await asyncio.wait_for(websocket.receive_text(), timeout=timeout_s)
++        raw = await asyncio.wait_for(websocket.receive_text(), timeout=timeout_s)
++        _cap_recv(websocket, raw)
++        return raw
+     # asyncio.TimeoutError is not the builtin TimeoutError before Python 3.11.
+     except (TimeoutError, asyncio.TimeoutError):
+         return None
+ 
++
++def _cap_recv(websocket, raw):
++    if not CAP_ENABLED:
++        return
++    try:
++        payload = json.loads(raw)
++        if payload.get("type") == "input_audio_buffer.append":
++            seq = websocket.scope.get("cap_recv_seq", 0)
++            websocket.scope["cap_recv_seq"] = seq + 1
++            data = payload.get("audio", "")
++            size = len(data) * 3 // 4 - (len(data) - len(data.rstrip("=")))
++            cap_emit("ws_recv", sid=websocket.scope.get("cap_sid"), seq=seq, bytes=size)
++    except (ValueError, AttributeError):
++        pass
+ 
+ def attachment_callbacks(websocket: WebSocket) -> tuple[SendJson, CloseFn]:
+     """``send`` / ``close`` callables for a ``DuplexSessionAttachmentRegistry`` attachment.
+@@ -43,6 +64,15 @@
+     async def attachment_send(payload: dict[str, object]) -> None:
+         try:
+             await websocket.send_json(payload)
++            kind = str(payload.get("type", ""))
++            if CAP_ENABLED and kind.endswith(".delta"):
++                data = payload.get("delta", "")
++                size = len(data.encode()) if isinstance(data, str) else 0
++                if kind == "response.output_audio.delta":
++                    size = len(data) * 3 // 4 - (len(data) - len(data.rstrip("=")))
++                cap_emit("ws_send", sid=websocket.scope.get("cap_sid"), type=kind, bytes=size,
++                         server_event_seq=payload.get("server_event_seq"),
++                         frame_index=payload.get("frame_index"))
+         except RuntimeError as exc:
+             message = str(exc)
+             if "after sending 'websocket.close'" in message or "response already completed" in message:
+--- a/vllm_omni/model_executor/models/nemotron_voicechat/nemotron_voicechat_talker.py
++++ b/vllm_omni/model_executor/models/nemotron_voicechat/nemotron_voicechat_talker.py
+@@ -34,6 +34,8 @@
+ """
+ 
+ from __future__ import annotations
++
++from vllm_omni.cap_trace import note_frame as cap_note_frame
+ 
+ from collections.abc import Iterable
+ from typing import Any
+@@ -813,6 +815,9 @@
+             session["code"] = codes
+             session["codes_rows"].append(codes.reshape(1, -1).to(torch.long))
+             session["step"] = int(pending) + 1
++            if session.get("codec_streaming"):
++                cap_note_frame("1", request_id, seq=int(pending)-int(session["prompt_len"]),
++                               mapping="native_timeline_minus_anchor")
+             # Duplex (codec_streaming) sessions stop per segment when the
+             # received timeline is exhausted and resume with KV intact when
+             # the next thinker frame arrives; sync sessions stop at the end.
+--- a/vllm_omni/model_executor/models/nemotron_voicechat/nemotron_voicechat_code2wav.py
++++ b/vllm_omni/model_executor/models/nemotron_voicechat/nemotron_voicechat_code2wav.py
+@@ -15,6 +15,8 @@
+ """
+ 
+ from __future__ import annotations
++
++from vllm_omni.cap_trace import note_frame as cap_note_frame
+ 
+ from collections.abc import Iterable, Mapping
+ from dataclasses import dataclass
+@@ -309,6 +311,9 @@
+                 # Trim on the device before copying: prefix re-decode must
+                 # never transfer already-emitted audio back to the client.
+                 audios[request.index] = audio.detach().to(dtype=torch.float32).cpu()
++                if request.request_id is not None:
++                    cap_note_frame("2", request.request_id,
++                                   count=audios[request.index].numel() // self._wav_per_frame)
+                 logger.debug(
+                     "Nemotron VoiceChat code2wav output: request=%s frames=%s samples=%s",
+                     request.request_id,

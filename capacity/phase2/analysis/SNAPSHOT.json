@@ -1,0 +1,66 @@
+{
+  "status": "final",
+  "generated_utc": "2026-11-27T18:02:00.020228+00:00",
+  "last_manifest_poll": {
+    "wall_s": 1795802320.8779895,
+    "utc": "2026-11-27T17:58:40.882220+00:00"
+  },
+  "raw_root": "/export/home4/wspang/fdb/capacity_runs",
+  "runs_discovered": 180,
+  "runs_included": 173,
+  "included_by_model_block": {
+    "nemotron/phase1": 20,
+    "haru/phase1": 25,
+    "haru/B1": 36,
+    "haru/B1x": 8,
+    "haru/B2": 3,
+    "haru/B3": 21,
+    "nemotron/B1": 36,
+    "nemotron/B2": 3,
+    "nemotron/B3": 21
+  },
+  "feature_windows": 21223,
+  "sessions": 4152,
+  "source_sha256": {
+    "features.py": "7ad352b8bc2c347672f3bd24ea57445760c0942a404e0d9ccfa76ca785ee289d",
+    "analyze.py": "1554768ac8e578822eba306e1181fc23bb9792f5eb036d12b635372233a415d3",
+    "forecast.py": "1939e50bc75b740a4de4832e389f9bd0c4aa9fdeee579eaef8ce7a08e3676f01",
+    "run_snapshot.py": "4ad16f07765da9555c29fff751bebc8da89ee69fb64c8f1b116bcda08420dced"
+  },
+  "features_reused": false,
+  "raw_transfer": false,
+  "analysis_environment": {
+    "python": "3.12.3",
+    "numpy": "2.3.5",
+    "scipy": "1.18.1",
+    "hostname": "node06",
+    "slurm_job_id": "74031",
+    "allocated_cpus": "16",
+    "slurm_job_gpus": null,
+    "cpu_affinity": [
+      6,
+      7,
+      8,
+      9,
+      12,
+      13,
+      14,
+      15,
+      262,
+      263,
+      264,
+      265,
+      268,
+      269,
+      270,
+      271
+    ]
+  },
+  "nested_calibration": "outer leave-one-run-out; inner leave-one-run-out thresholds",
+  "uncertainty": "1000 paired whole-run bootstrap draws conditional on fitted out-of-fold predictions",
+  "report_source_sha256": {
+    "finalize_report.py": "0b9e4198ef0546a95f841b312afbfb3764f2cc7366cfa1d270852f6bc9189d65"
+  },
+  "report_sha256": "2742cdaba6d78dd25e219cc99e3220fbe705d32de57e86e325e89c9bc0d10c3b",
+  "plot_source_sha256": "22f035d275acd3b42f83c93186e1e8f6bcbe85c23b3d35355978e3b99cd080e4"
+}

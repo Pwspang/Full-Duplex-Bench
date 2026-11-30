@@ -1,0 +1,23 @@
+{
+  "start_monotonic_ns": 797221620405602,
+  "end_monotonic_ns": 797667642374201,
+  "points": [
+    {
+      "N": 1,
+      "run_dir": "/export/home4/wspang/fdb/capacity_runs/phase2/nemotron-b4/profile-child-python-n1"
+    },
+    {
+      "N": 4,
+      "run_dir": "/export/home4/wspang/fdb/capacity_runs/phase2/nemotron-b4/profile-child-python-n4"
+    }
+  ],
+  "owned_servers": [
+    {
+      "pool": "/export/home4/wspang/fdb/capacity_runs/phase2/nemotron-b4/servers/profile-child-python",
+      "launcher": 149231,
+      "start": 1795799996.6811128,
+      "end": 1795800442.503351,
+      "returncode": -15
+    }
+  ]
+}

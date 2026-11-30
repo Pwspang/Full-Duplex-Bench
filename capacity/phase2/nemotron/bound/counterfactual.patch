@@ -1,0 +1,142 @@
+--- a/vllm_omni/worker_v2/model_states/omni_model_state.py
++++ b/vllm_omni/worker_v2/model_states/omni_model_state.py
+@@ -14,6 +14,8 @@
+ from __future__ import annotations
+ 
+ import inspect
++import os
++from vllm_omni import cap_bound
+ import threading
+ import types
+ from collections.abc import Callable, Iterable, Mapping, Sequence
+@@ -895,6 +897,23 @@
+                 self.intermediate_buffer.update(req_idx, updates, gpu_keys)
+             if batch_text_step is not None and self._has_mtp:
+                 text_step_batches.append(batch_text_step.reshape(batch_size, -1))
++
++        # Counterfactual: restore the legacy perception batch preparation.
++        # Scalar fusion still runs; source_input_seq makes perception idempotent.
++        cap_bound.compare_model(self.model, len(preprocess_entries))
++        if cap_bound.BATCH_PERCEPTION and os.getenv("CAP_STAGE_ID") == "0":
++            cap_entries = [entry for entry in preprocess_entries if entry[3] == 1 and entry[0] not in batched_indices]
++            if cap_entries:
++                if not callable(getattr(self.model, "preprocess_batch", None)):
++                    raise RuntimeError(f"CAP_BATCH_PERCEPTION has no public hook: {type(self.model).__name__}")
++                cap_ids = [str(entry[4]["req_id"]) for entry in cap_entries]
++                cap_bound.compare_batch(cap_ids, [bool(entry[5]) for entry in cap_entries])
++                with cap_bound.phase("perception_batch"):
++                    self.model.preprocess_batch(
++                        req_ids=cap_ids,
++                        model_intermediate_buffer={str(entry[4]["req_id"]): entry[4] for entry in cap_entries},
++                        device=embeds.device,
++                    )
+ 
+         for i, req_idx, start, n_tok, info, _is_prefill in preprocess_entries:
+             if i in batched_indices:
+--- a/vllm_omni/model_executor/models/nemotron_voicechat/nemotron_voicechat_thinker.py
++++ b/vllm_omni/model_executor/models/nemotron_voicechat/nemotron_voicechat_thinker.py
+@@ -628,6 +628,7 @@
+             session["function_call_active"] = active
+             # PAD must also reach the next frame's text fusion, not just the wire.
+             self._duplex_previous_text_tokens[request_id] = int(cap_bound.host_read("sampled.item", sampled[row_idx].item))
++            cap_bound.compare_token(request_id, session, self._duplex_previous_text_tokens[request_id])
+             if getattr(self, "_mrv2_duplex_sampling", False) and function_tokens is not None:
+                 # V2 postprocess precedes sampling. Commit both feedback
+                 # channels here, after this frame's function/text decision.
+@@ -743,6 +744,7 @@
+         return session["duplex_frame"]
+ 
+     @torch.inference_mode()
++    @cap_bound.watch_frames
+     def _duplex_stable_frames(
+         self,
+         entries: list[tuple[dict[str, Any], dict[str, Any]]],
+--- a/vllm_omni/engine/stage_engine_core_proc.py
++++ b/vllm_omni/engine/stage_engine_core_proc.py
+@@ -189,6 +189,7 @@
+         if _bind_native_data_plane_ready_sink(self.model_executor, self.scheduler, self.input_queue):
+             logger.info("Bound native MRv2 connector readiness directly to the scheduler inbox.")
+ 
++    @cap_bound.compare_step_wrapper
+     @cap_bound.step_wrapper
+     def step(self):
+         if not (CAP_ENABLED or _BENCH):
+--- a/vllm_omni/cap_bound.py
++++ b/vllm_omni/cap_bound.py
+@@ -165,3 +165,76 @@
+                     PROF = None
+         return result
+     return wrapped
++
++
++# Counterfactual parity capture reads CPU integers already committed by sample.
++COMPARE_ROOT = os.getenv('CAP_COMPARE_DIR')
++BATCH_PERCEPTION = os.getenv('CAP_BATCH_PERCEPTION') == '1'
++COMPARE_STEP = None
++COMPARE_INDEX = 0
++MODEL_NOTED = False
++
++def _compare_emit(record):
++    if not COMPARE_ROOT:
++        return
++    path = Path(COMPARE_ROOT)
++    path.mkdir(parents=True, exist_ok=True)
++    record['t_ns'] = time.monotonic_ns()
++    record['step'] = COMPARE_INDEX
++    record['batch_flag_cached'] = BATCH_PERCEPTION
++    record['batch_flag_runtime'] = os.getenv('CAP_BATCH_PERCEPTION')
++    with (path / f'compare-{os.getpid()}.jsonl').open('a') as f:
++        f.write(json.dumps(record, separators=(',', ':')) + '\n')
++
++def compare_token(request_id, session, token):
++    if COMPARE_STEP is not None:
++        COMPARE_STEP['token_rows'].append(request_id)
++    if COMPARE_ROOT:
++        _compare_emit(dict(kind='token', request_id=request_id, source_input_seq=session.get('last_input_seq'), token=token))
++
++def compare_batch(req_ids, prefill_flags):
++    if COMPARE_STEP is not None:
++        COMPARE_STEP['batch_calls'].append(dict(entries=len(req_ids), req_ids=req_ids, prefill_flags=prefill_flags))
++    if COMPARE_ROOT:
++        _compare_emit(dict(kind='batch', rows=len(req_ids), req_ids=req_ids, prefill_flags=prefill_flags))
++
++
++def compare_model(model, rows):
++    global MODEL_NOTED
++    if COMPARE_ROOT and not MODEL_NOTED and os.getenv('CAP_STAGE_ID') == '0':
++        MODEL_NOTED = True
++        import sys
++        mod = sys.modules.get('vllm_omni.worker_v2.model_states.omni_model_state')
++        _compare_emit(dict(kind='model', model_type=type(model).__name__, rows=rows,
++            private_hook=hasattr(model, '_duplex_stable_frames'), public_hook=callable(getattr(model,'preprocess_batch',None)),
++            model_state_file=getattr(mod,'__file__',None)))
++
++def watch_frames(fn):
++    if not COMPARE_ROOT:
++        return fn
++    @functools.wraps(fn)
++    def wrapped(self, entries, device):
++        if COMPARE_STEP is not None:
++            new_count = sum(int(d['source_input_seq']) != sess.get('last_input_seq') for sess,d in entries)
++            COMPARE_STEP['frame_calls'].append(dict(entries=len(entries), new_entries=new_count))
++        return fn(self, entries, device)
++    return wrapped
++
++def compare_step_wrapper(fn):
++    if not COMPARE_ROOT:
++        return fn
++    @functools.wraps(fn)
++    def wrapped(*args, **kwargs):
++        global COMPARE_STEP, COMPARE_INDEX
++        if os.getenv('CAP_STAGE_ID') != '0':
++            return fn(*args, **kwargs)
++        COMPARE_INDEX += 1
++        COMPARE_STEP = dict(kind='step_audit', batch_calls=[], frame_calls=[], token_rows=[])
++        try:
++            return fn(*args, **kwargs)
++        finally:
++            data = COMPARE_STEP
++            COMPARE_STEP = None
++            if data['frame_calls'] or data['batch_calls'] or data['token_rows']:
++                _compare_emit(data)
++    return wrapped

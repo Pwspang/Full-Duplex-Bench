@@ -1,0 +1,80 @@
+{
+  "completed_utc": "2026-11-27T17:40:54.971950+00:00",
+  "jobs": {
+    "73953": {
+      "state": "CANCELLED by 2030",
+      "elapsed_s": 9100,
+      "allocated_tres": "billing=64,cpu=64,gres/gpu=1,node=1",
+      "start": "2026-11-27T23:06:24",
+      "end": "2026-11-28T01:38:04"
+    },
+    "73954": {
+      "state": "CANCELLED by 2030",
+      "elapsed_s": 9267,
+      "allocated_tres": "billing=64,cpu=64,node=1",
+      "start": "2026-11-27T23:06:25",
+      "end": "2026-11-28T01:40:52"
+    },
+    "73955": {
+      "state": "CANCELLED by 2030",
+      "elapsed_s": 5379,
+      "allocated_tres": "billing=64,cpu=64,gres/gpu=1,node=1",
+      "start": "2026-11-27T23:06:25",
+      "end": "2026-11-28T00:36:04"
+    },
+    "73956": {
+      "state": "CANCELLED by 2030",
+      "elapsed_s": 9267,
+      "allocated_tres": "billing=64,cpu=64,node=1",
+      "start": "2026-11-27T23:06:25",
+      "end": "2026-11-28T01:40:52"
+    }
+  },
+  "gpu_hours_by_job": {
+    "73953": 2.5277777777777777,
+    "73955": 1.4941666666666666
+  },
+  "gpu_hours_total": 4.021944444444444,
+  "matrix": {
+    "received_audio_packet_sizes": {
+      "6400": 2927211
+    },
+    "expected_configurations": 68,
+    "observed_configurations": 68,
+    "attempts": 68,
+    "valid_attempts": 68,
+    "invalid_attempts": 0,
+    "missing": [],
+    "unexpected": [],
+    "issues": [],
+    "counts_by_block": {
+      "B1": 36,
+      "B1x": 8,
+      "B2": 3,
+      "B3": 21
+    },
+    "complete": true
+  },
+  "remaining_owned_processes": 0,
+  "mps_control_probes": {
+    "73953": {
+      "returncode": 1,
+      "stdout": "",
+      "stderr": "Cannot find MPS control daemon process\n"
+    },
+    "73955": {
+      "returncode": 1,
+      "stdout": "",
+      "stderr": "Cannot find MPS control daemon process\n"
+    }
+  },
+  "active_login_controllers": [],
+  "thread_runs_covered": 21,
+  "thread_interval_p50_range_ms": [
+    199.999726,
+    200.000258
+  ],
+  "thread_worst_p99_ms": 200.05814885,
+  "thread_worst_gap_ms": 200.111438,
+  "all_owned_allocations_cancelled": true
+}
