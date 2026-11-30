@@ -1,0 +1,20 @@
+{
+  "cpu_only": true,
+  "local_checkpoint": "/export/home4/wspang/fdb/capacity_runs/phase1/models/whisper-base.en",
+  "input_keys": [
+    "input_features",
+    "attention_mask"
+  ],
+  "input_shape": [
+    1,
+    80,
+    3000
+  ],
+  "output_type": "Tensor",
+  "output_shape": [
+    1,
+    1
+  ],
+  "resample_samples": 16000,
+  "elapsed_s": 5.814939498901367
+}

@@ -5,7 +5,7 @@ from pathlib import Path
 HERE=Path(__file__).resolve().parent
 ROLE,CJ=sys.argv[1:3];assert ROLE in ['baseline','patched']
 PARENT=Path.home()/'fdb/capacity_runs/phase2/nemotron-bound'
-assert json.loads((PARENT/'token_parity_rewired.json').read_text())['validated'],'genuine token equivalence is required'
+assert json.loads((PARENT/'controls/decision.json').read_text())['performance_allowed'],'offline parity and scalar-noise gate is required'
 assert json.loads((PARENT/'batch_audit_rewired.json').read_text())['validated'],'batch call and scalar-reuse proof is required'
 os.environ.update(BOUND_RAW_ROOT=str(PARENT/'perf'/ROLE),BOUND_CEILING='24',BOUND_PORT='8194' if ROLE=='baseline' else '8193')
 os.environ.pop('CAP_COMPARE_DIR',None)

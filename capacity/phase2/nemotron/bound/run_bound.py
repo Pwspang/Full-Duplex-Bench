@@ -35,6 +35,10 @@ client_code="import os;from pathlib import Path;seen=set();out=[]\nfor c in sort
 CC=subprocess.check_output(PREFIX+[str(PY),'-c',client_code],text=True).strip()
 assert len(CPUS)>=16
 assert not set(CPUS)&set(map(int,CC.split(',')))
+def core_key(c):
+    p=Path(f'/sys/devices/system/cpu/cpu{c}/topology')
+    return ((p/'physical_package_id').read_text().strip(),(p/'core_id').read_text().strip())
+assert not {core_key(c) for c in CPUS[:16]} & {core_key(c) for c in map(int,CC.split(','))}, 'server/client share SMT siblings'
 launcher=None
 pool=None
 owned=[]
@@ -102,11 +106,11 @@ def warm(env,n):
     with (pool/f'warm-n{n}-{time.time_ns()}.log').open('w') as f:
         subprocess.run(cmd,env=env,stdout=f,stderr=f,check=True,timeout=1000)
 
-def measure(env,n,tag,duration,mode='off',phase='random',seed=42):
+def measure(env,n,tag,duration,mode='off',phase='random',seed=42,save_audio=0):
     dest=ROOT/tag
     before={p:p.stat().st_size for p in (pool/'trace').glob('*.jsonl')}
     # Enable profiling only after the load client's admission/start lead.
-    cmd=PREFIX+[str(PY),str(BASE/'capacity/loadgen/run_load.py'),'--model','nemotron','--url',f'ws://127.0.0.1:{PORT}/v1/realtime?duplex=1','--sessions',str(n),'-P','4','--client-cpus',CC,'--duration',str(duration),'--audio','fdb_clips','--cache',str(BASE/'capacity/cache'),'--phase',phase,'--send-jitter','none','--seed',str(seed),'--drain-s','4','--idle-check','off','--output',str(dest)]
+    cmd=PREFIX+[str(PY),str(BASE/'capacity/loadgen/run_load.py'),'--model','nemotron','--url',f'ws://127.0.0.1:{PORT}/v1/realtime?duplex=1','--sessions',str(n),'-P','4','--client-cpus',CC,'--duration',str(duration),'--audio','fdb_clips','--cache',str(BASE/'capacity/cache'),'--phase',phase,'--send-jitter','none','--seed',str(seed),'--drain-s','4','--idle-check','off','--output',str(dest),'--save-audio-sessions',str(save_audio)]
     print('START',tag,flush=True)
     control()
     with (pool/(tag+'.client.log')).open('w') as f:

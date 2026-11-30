@@ -1,0 +1,13 @@
+{
+  "checks": 294,
+  "initial_account_gpu_count": 0,
+  "max_gpu_count": 1,
+  "first_audit_wall": 1796012267.9174418,
+  "last_audit_wall": 1796018131.9017088,
+  "queue_after": "",
+  "remaining_owned_jobs": [],
+  "gpu_job": "74285",
+  "client_job": "74286",
+  "no_resubmission": true,
+  "allocation_elapsed_s": 7192.782311677933
+}

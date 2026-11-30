@@ -1,0 +1,29 @@
+{
+  "passed": true,
+  "checks": {
+    "scalar_control_complete": true,
+    "approved_numerical_gate": true,
+    "patched_actual_rows_1_to_8": true,
+    "matched_120s_capacity_complete": true,
+    "matched_input_schedules": true,
+    "semantic_controls_complete": true,
+    "physical_cpu_isolation": true,
+    "one_gpu_three_hour_allocation": true,
+    "account_gpu_limit": true,
+    "owned_jobs_cancelled": true,
+    "sources_restored": true,
+    "driver_completed_without_failure": true
+  },
+  "patched_phase_counts": {
+    "1": 4727,
+    "2": 494,
+    "3": 491,
+    "4": 486,
+    "5": 487,
+    "6": 483,
+    "7": 472,
+    "8": 463
+  },
+  "capacity_points": 16,
+  "allocation_elapsed_s": 7192.782311677933
+}

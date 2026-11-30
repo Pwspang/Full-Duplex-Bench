@@ -1,0 +1,29 @@
+{
+  "checkpoint": "/export/home4/wspang/.cache/huggingface/hub/models--nvidia--NVIDIA-NemotronLabs-VoiceChat-11B/snapshots/443794ea956ef0065f001967ffd00e77f519cb39",
+  "gpu": "NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition",
+  "torch": "2.14.0+cu130",
+  "dtype": "torch.float32",
+  "duplicates": 4,
+  "seed": 42,
+  "steps": 375,
+  "files": [
+    "fdb_clips_7ef95be7ae10.npy",
+    "fdb_clips_7f7349d06da2.npy",
+    "fdb_clips_c8467bbd9c95.npy",
+    "fdb_clips_01329db5a30b.npy"
+  ],
+  "offsets": [
+    114,
+    431,
+    609,
+    277
+  ],
+  "deterministic_algorithms": false,
+  "cudnn_deterministic": false,
+  "cudnn_benchmark": false,
+  "tf32_matmul": false,
+  "tf32_cudnn": false,
+  "unexpected_weights": [],
+  "streaming_cfg": "CacheAwareStreamingConfig(chunk_size=[1, 8], shift_size=[1, 8], cache_drop_size=0, last_channel_cache_size=70, valid_out_len=1, pre_encode_cache_size=[0, 9], drop_extra_pre_encoded=2, last_channel_num=0, last_time_num=0)",
+  "source_sha256": "04f067d8ba4a39136a4faa53ed182bb836fc700b58c6b622ccb8605cb2cf4643"
+}

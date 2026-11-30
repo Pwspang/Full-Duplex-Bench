@@ -1,0 +1,180 @@
+{
+  "scalar1": {
+    "s00000": {
+      "text": "I am unable to update systems or access your account information. However, I can help you with general information about system updates, tips for improving system performance, explanations of common system errors if you are experiencing, a specific issue with your system. Please provide more details so I can and assist you better.",
+      "parts": [
+        {
+          "start_s": 0.0,
+          "text": " I am unable to update systems or access your account information. However, I can help you with general information about system updates, tips for improving system performance, explanations of common system errors if you are experiencing, a specific issue with your system. Please provide more details so I can"
+        },
+        {
+          "start_s": 25.0,
+          "text": " and assist you better."
+        }
+      ],
+      "audio": "/export/home4/wspang/fdb/capacity_runs/phase2/nemotron-bound/controls/scalar-1/audio-s00000.wav",
+      "audio_sha256": "d053dd4182b2a55a8698d6d55f03516655c66dd2692421f6d11c2d535b178d68",
+      "duration_s": 30.96,
+      "rate_original": 22050
+    },
+    "s00001": {
+      "text": "What kind of activities are you interested in? We have options for hiking, wildlife watching, and cultural experiences.",
+      "parts": [
+        {
+          "start_s": 0.0,
+          "text": " What kind of activities are you interested in? We have options for hiking, wildlife watching, and cultural experiences."
+        }
+      ],
+      "audio": "/export/home4/wspang/fdb/capacity_runs/phase2/nemotron-bound/controls/scalar-1/audio-s00001.wav",
+      "audio_sha256": "8f2a6cc1abdf0d628679d9b60b595cb7e9c60c7f9b23341d9838ec4c1a3d08c7",
+      "duration_s": 30.96,
+      "rate_original": 22050
+    },
+    "s00002": {
+      "text": "What kind of activities are you interested in? We have options for hiking, wildlife watching, and cultural experiences.",
+      "parts": [
+        {
+          "start_s": 0.0,
+          "text": " What kind of activities are you interested in? We have options for hiking, wildlife watching, and cultural experiences."
+        }
+      ],
+      "audio": "/export/home4/wspang/fdb/capacity_runs/phase2/nemotron-bound/controls/scalar-1/audio-s00002.wav",
+      "audio_sha256": "c91f12db7f7a4f858fc2da7a55c1c07f46283faae11b102c90e24299d7fd8830",
+      "duration_s": 30.96,
+      "rate_original": 22050
+    },
+    "s00003": {
+      "text": "I cannot check walking times or provide directions, as I do not have access to real-time location data or mapping services. However, I can help you in a few alternative ways. One, general tips for finding a nearby store, use apps like Google Maps or Apple Maps for accurate walking times and directions. Ask a store employee or use a public directory for local store locations. Check if your favorite grocery store",
+      "parts": [
+        {
+          "start_s": 0.0,
+          "text": " I cannot check walking times or provide directions, as I do not have access to real-time location data or mapping services. However, I can help you in a few alternative ways. One, general tips for finding a nearby store, use apps like Google Maps or Apple Maps for accurate walking times and directions."
+        },
+        {
+          "start_s": 25.0,
+          "text": " Ask a store employee or use a public directory for local store locations. Check if your favorite grocery store"
+        }
+      ],
+      "audio": "/export/home4/wspang/fdb/capacity_runs/phase2/nemotron-bound/controls/scalar-1/audio-s00003.wav",
+      "audio_sha256": "d9ae79e5a011f2150c5d6435762aa9193ca563e3724adc1348ae0fb12ef32bed",
+      "duration_s": 30.96,
+      "rate_original": 22050
+    }
+  },
+  "scalar2": {
+    "s00000": {
+      "text": "I am unable to update systems or access your personal data. However, I can help you with. General information about system updates, tips for improving system performance, explanations of common error messages, assistance with software or tools, let me know how I can help you with something else instead.",
+      "parts": [
+        {
+          "start_s": 0.0,
+          "text": " I am unable to update systems or access your personal data. However, I can help you with. General information about system updates, tips for improving system performance, explanations of common error messages, assistance with software or tools, let me know how I can help you with something else instead."
+        }
+      ],
+      "audio": "/export/home4/wspang/fdb/capacity_runs/phase2/nemotron-bound/controls/scalar-2/audio-s00000.wav",
+      "audio_sha256": "dd1e656355e308d1e1acfc7f772bbbd1ea0686502aaf2ca3d010979900ce1130",
+      "duration_s": 31.04,
+      "rate_original": 22050
+    },
+    "s00001": {
+      "text": "What kind of activities are you interested in? We have options for hiking, wildlife watching, and cultural experiences.",
+      "parts": [
+        {
+          "start_s": 0.0,
+          "text": " What kind of activities are you interested in? We have options for hiking, wildlife watching, and cultural experiences."
+        }
+      ],
+      "audio": "/export/home4/wspang/fdb/capacity_runs/phase2/nemotron-bound/controls/scalar-2/audio-s00001.wav",
+      "audio_sha256": "f1355a3240e15864390c5fde52360b33e5e829e6df75d8d338452aa7d6b64a79",
+      "duration_s": 30.96,
+      "rate_original": 22050
+    },
+    "s00002": {
+      "text": "What kind of activities are you interested in? We have options for hiking, wildlife watching, and cultural experiences.",
+      "parts": [
+        {
+          "start_s": 0.0,
+          "text": " What kind of activities are you interested in? We have options for hiking, wildlife watching, and cultural experiences."
+        }
+      ],
+      "audio": "/export/home4/wspang/fdb/capacity_runs/phase2/nemotron-bound/controls/scalar-2/audio-s00002.wav",
+      "audio_sha256": "9bd79605337afe5478c06d8edcc33e05f310f886de5cb332cbd1312e4765cc31",
+      "duration_s": 30.96,
+      "rate_original": 22050
+    },
+    "s00003": {
+      "text": "I cannot check walking times or provide directions, as I do not have access to real-time location data or mapping services. However, I can help you in a few alternative ways. One, general tips for finding a nearby store. Use apps like Google Maps or Apple Maps for accurate walking times and directions. Ask a store employee or use a public directory for local store locations. Check if your favorite grocery store",
+      "parts": [
+        {
+          "start_s": 0.0,
+          "text": " I cannot check walking times or provide directions, as I do not have access to real-time location data or mapping services. However, I can help you in a few alternative ways. One, general tips for finding a nearby store. Use apps like Google Maps or Apple Maps for accurate walking times and directions."
+        },
+        {
+          "start_s": 25.0,
+          "text": " Ask a store employee or use a public directory for local store locations. Check if your favorite grocery store"
+        }
+      ],
+      "audio": "/export/home4/wspang/fdb/capacity_runs/phase2/nemotron-bound/controls/scalar-2/audio-s00003.wav",
+      "audio_sha256": "21c0d1280ca57c12132f4e849122ab945f1fb5a5192a271cd1697fde682c72f3",
+      "duration_s": 30.96,
+      "rate_original": 22050
+    }
+  },
+  "batched": {
+    "s00000": {
+      "text": "I am unable to update systems or access your account information. However, I can help you with general information about system updates, tips for improving system performance, explanations of common system errors if you have specific questions about your system. Please provide more details so I can assist you better.",
+      "parts": [
+        {
+          "start_s": 0.0,
+          "text": " I am unable to update systems or access your account information. However, I can help you with general information about system updates, tips for improving system performance, explanations of common system errors if you have specific questions about your system. Please provide more details so I can assist you better."
+        }
+      ],
+      "audio": "/export/home4/wspang/fdb/capacity_runs/phase2/nemotron-bound/controls/batched-semantic-n4/audio-s00000.wav",
+      "audio_sha256": "6aa6f92c9cce1b8c0b4050b4698daf5c5f20e465d7e83f2786d16592fce6fa5b",
+      "duration_s": 30.96,
+      "rate_original": 22050
+    },
+    "s00001": {
+      "text": "What kind of activities are you interested in? We have options for hiking, wildlife watching, and cultural experiences.",
+      "parts": [
+        {
+          "start_s": 0.0,
+          "text": " What kind of activities are you interested in? We have options for hiking, wildlife watching, and cultural experiences."
+        }
+      ],
+      "audio": "/export/home4/wspang/fdb/capacity_runs/phase2/nemotron-bound/controls/batched-semantic-n4/audio-s00001.wav",
+      "audio_sha256": "b1a0f83d29ed3849dd72410ef15e1d0944f996adf7b38effa7fae207071039cd",
+      "duration_s": 30.96,
+      "rate_original": 22050
+    },
+    "s00002": {
+      "text": "What kind of activities are you interested in? We have options for hiking, wildlife watching, and cultural experiences.",
+      "parts": [
+        {
+          "start_s": 0.0,
+          "text": " What kind of activities are you interested in? We have options for hiking, wildlife watching, and cultural experiences."
+        }
+      ],
+      "audio": "/export/home4/wspang/fdb/capacity_runs/phase2/nemotron-bound/controls/batched-semantic-n4/audio-s00002.wav",
+      "audio_sha256": "45075e1e9550c1e39f0560a5d1996648482ce3b390290526f349bfbf98919185",
+      "duration_s": 30.96,
+      "rate_original": 22050
+    },
+    "s00003": {
+      "text": "I can check walking times or provide directions, as I do not have access to real-time location data or mapping services. However, I can help you in a few alternative ways. One, general tips for finding a nearby store. Use apps like Google Maps or Apple Maps for accurate walking times and directions. Ask a store employee or use a public directory for local store locations. Check if your favorite grocery store",
+      "parts": [
+        {
+          "start_s": 0.0,
+          "text": " I can check walking times or provide directions, as I do not have access to real-time location data or mapping services. However, I can help you in a few alternative ways. One, general tips for finding a nearby store. Use apps like Google Maps or Apple Maps for accurate walking times and directions."
+        },
+        {
+          "start_s": 25.0,
+          "text": " Ask a store employee or use a public directory for local store locations. Check if your favorite grocery store"
+        }
+      ],
+      "audio": "/export/home4/wspang/fdb/capacity_runs/phase2/nemotron-bound/controls/batched-semantic-n4/audio-s00003.wav",
+      "audio_sha256": "7319cef2f15402ccc8a8d02d9371127907c3452db95a6ec6cf46d39621473503",
+      "duration_s": 31.04,
+      "rate_original": 22050
+    }
+  }
+}

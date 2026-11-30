@@ -1,0 +1,614 @@
+{
+  "aligned": {
+    "ages": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "first_below_cosine_threshold": {
+      "regime": "aligned",
+      "step": 5,
+      "session": 2,
+      "source_input_seq": 5,
+      "geometry": {
+        "frame_idx": 4,
+        "window_col0": 8,
+        "mel_width": 17,
+        "drop": 2,
+        "audio_samples": 5120
+      },
+      "comparisons": {
+        "repeat": {
+          "max_abs": 0.0,
+          "max_relative": 0.0,
+          "cosine": 0.9999999999999999,
+          "rms": 0.0,
+          "reference_rms": 0.022857271244994298,
+          "exact": true
+        },
+        "batch": {
+          "max_abs": 0.00146484375,
+          "max_relative": 75.25531914893617,
+          "cosine": 0.9998579307328286,
+          "rms": 0.00038838897229429275,
+          "reference_rms": 0.022857271244994298,
+          "exact": false
+        },
+        "duplicate": {
+          "max_abs": 0.00146484375,
+          "max_relative": 75.25531914893617,
+          "cosine": 0.9998579307328286,
+          "rms": 0.00038838897229429275,
+          "reference_rms": 0.022857271244994298,
+          "exact": false
+        }
+      },
+      "batch_vs_duplicate": {
+        "max_abs": 0.0,
+        "max_relative": 0.0,
+        "cosine": 1.0,
+        "rms": 0.0,
+        "reference_rms": 0.022903084951125557,
+        "exact": true
+      },
+      "duplicate_copies": {
+        "max_abs": 0.0,
+        "max_relative": 0.0,
+        "cosine": 1.0,
+        "rms": 0.0,
+        "reference_rms": 0.022903084951125557,
+        "exact": true
+      },
+      "stages": {
+        "mel_full": {
+          "max_abs": 9.5367431640625e-07,
+          "max_relative": 8.191873333977761e-08,
+          "cosine": 1.0000000000000004,
+          "rms": 9.045444853774644e-08,
+          "reference_rms": 13.985124299890535,
+          "exact": false
+        },
+        "mel_chunk": {
+          "max_abs": 9.5367431640625e-07,
+          "max_relative": 8.191873333977761e-08,
+          "cosine": 1.000000000000001,
+          "rms": 8.429369702178807e-08,
+          "reference_rms": 14.019781700811784,
+          "exact": false
+        },
+        "encoder_input": {
+          "max_abs": 0.0,
+          "max_relative": 0.0,
+          "cosine": 1.0,
+          "rms": 0.0,
+          "reference_rms": 14.020535386562461,
+          "exact": true
+        },
+        "encoder_output": {
+          "max_abs": 0.005859375,
+          "max_relative": 6.384615384615385,
+          "cosine": 0.9997452854250876,
+          "rms": 0.0006530028853395903,
+          "reference_rms": 0.028809215273341668,
+          "exact": false
+        },
+        "adapter_output": {
+          "max_abs": 0.005859375,
+          "max_relative": 6.384615384615385,
+          "cosine": 0.9997452854250876,
+          "rms": 0.0006530028853395903,
+          "reference_rms": 0.028809215273341668,
+          "exact": false
+        },
+        "projection": {
+          "max_abs": 0.00146484375,
+          "max_relative": 75.25531914893617,
+          "cosine": 0.9998579307328286,
+          "rms": 0.00038838897229429275,
+          "reference_rms": 0.022857271244994298,
+          "exact": false
+        }
+      },
+      "stage_noise": {
+        "mel_full": {
+          "max_abs": 9.5367431640625e-07,
+          "max_relative": 8.191873333977761e-08,
+          "cosine": 1.0000000000000004,
+          "rms": 9.045444853774644e-08,
+          "reference_rms": 13.985124299890535,
+          "exact": false
+        },
+        "mel_chunk": {
+          "max_abs": 9.5367431640625e-07,
+          "max_relative": 8.191873333977761e-08,
+          "cosine": 1.000000000000001,
+          "rms": 8.429369702178807e-08,
+          "reference_rms": 14.019781700811784,
+          "exact": false
+        },
+        "encoder_input": {
+          "max_abs": 0.0,
+          "max_relative": 0.0,
+          "cosine": 1.0,
+          "rms": 0.0,
+          "reference_rms": 14.020535386562461,
+          "exact": true
+        },
+        "encoder_output": {
+          "max_abs": 0.005859375,
+          "max_relative": 6.384615384615385,
+          "cosine": 0.9997452854250876,
+          "rms": 0.0006530028853395903,
+          "reference_rms": 0.028809215273341668,
+          "exact": false
+        },
+        "adapter_output": {
+          "max_abs": 0.005859375,
+          "max_relative": 6.384615384615385,
+          "cosine": 0.9997452854250876,
+          "rms": 0.0006530028853395903,
+          "reference_rms": 0.028809215273341668,
+          "exact": false
+        },
+        "projection": {
+          "max_abs": 0.00146484375,
+          "max_relative": 75.25531914893617,
+          "cosine": 0.9998579307328286,
+          "rms": 0.00038838897229429275,
+          "reference_rms": 0.022857271244994298,
+          "exact": false
+        }
+      }
+    },
+    "comparisons": {
+      "repeat": {
+        "min_cosine": 0.9999999999999997,
+        "max_abs": 0.0,
+        "max_relative": 0.0,
+        "max_rms": 0.0,
+        "exact_positions": 1500,
+        "positions": 1500
+      },
+      "batch": {
+        "min_cosine": 0.9956688227598116,
+        "max_abs": 0.0166015625,
+        "max_relative": 1670.5431044101715,
+        "max_rms": 0.004053616150740356,
+        "exact_positions": 0,
+        "positions": 1500
+      },
+      "duplicate": {
+        "min_cosine": 0.9956688227598116,
+        "max_abs": 0.0166015625,
+        "max_relative": 1670.5431044101715,
+        "max_rms": 0.004053616150740356,
+        "exact_positions": 0,
+        "positions": 1500
+      }
+    },
+    "bins": [
+      {
+        "steps": [
+          1,
+          25
+        ],
+        "comparisons": {
+          "repeat": {
+            "min_cosine": 0.9999999999999998,
+            "mean_rms": 0.0,
+            "max_abs": 0.0
+          },
+          "batch": {
+            "min_cosine": 0.9956688227598116,
+            "mean_rms": 0.0004001242382917761,
+            "max_abs": 0.0166015625
+          },
+          "duplicate": {
+            "min_cosine": 0.9956688227598116,
+            "mean_rms": 0.0004001242382917761,
+            "max_abs": 0.0166015625
+          }
+        }
+      },
+      {
+        "steps": [
+          26,
+          75
+        ],
+        "comparisons": {
+          "repeat": {
+            "min_cosine": 0.9999999999999998,
+            "mean_rms": 0.0,
+            "max_abs": 0.0
+          },
+          "batch": {
+            "min_cosine": 0.9966008761575588,
+            "mean_rms": 0.000419227864312508,
+            "max_abs": 0.014404296875
+          },
+          "duplicate": {
+            "min_cosine": 0.9966008761575588,
+            "mean_rms": 0.000419227864312508,
+            "max_abs": 0.014404296875
+          }
+        }
+      },
+      {
+        "steps": [
+          76,
+          150
+        ],
+        "comparisons": {
+          "repeat": {
+            "min_cosine": 0.9999999999999997,
+            "mean_rms": 0.0,
+            "max_abs": 0.0
+          },
+          "batch": {
+            "min_cosine": 0.9961767779983575,
+            "mean_rms": 0.00023341387620207321,
+            "max_abs": 0.00830078125
+          },
+          "duplicate": {
+            "min_cosine": 0.9961767779983575,
+            "mean_rms": 0.00023341387620207321,
+            "max_abs": 0.00830078125
+          }
+        }
+      },
+      {
+        "steps": [
+          151,
+          250
+        ],
+        "comparisons": {
+          "repeat": {
+            "min_cosine": 0.9999999999999998,
+            "mean_rms": 0.0,
+            "max_abs": 0.0
+          },
+          "batch": {
+            "min_cosine": 0.9999278770633491,
+            "mean_rms": 0.0001961621021927095,
+            "max_abs": 0.00146484375
+          },
+          "duplicate": {
+            "min_cosine": 0.9999278770633491,
+            "mean_rms": 0.0001961621021927095,
+            "max_abs": 0.00146484375
+          }
+        }
+      },
+      {
+        "steps": [
+          251,
+          375
+        ],
+        "comparisons": {
+          "repeat": {
+            "min_cosine": 0.9999999999999998,
+            "mean_rms": 0.0,
+            "max_abs": 0.0
+          },
+          "batch": {
+            "min_cosine": 0.9999063820844636,
+            "mean_rms": 0.00019796237070604487,
+            "max_abs": 0.00146484375
+          },
+          "duplicate": {
+            "min_cosine": 0.9999063820844636,
+            "mean_rms": 0.00019796237070604487,
+            "max_abs": 0.00146484375
+          }
+        }
+      }
+    ]
+  },
+  "heterogeneous": {
+    "ages": [
+      0,
+      1,
+      5,
+      17
+    ],
+    "first_below_cosine_threshold": {
+      "regime": "heterogeneous",
+      "step": 3,
+      "session": 1,
+      "source_input_seq": 4,
+      "geometry": {
+        "frame_idx": 3,
+        "window_col0": 0,
+        "mel_width": 17,
+        "drop": 2,
+        "audio_samples": 5120
+      },
+      "comparisons": {
+        "repeat": {
+          "max_abs": 0.0,
+          "max_relative": 0.0,
+          "cosine": 1.0,
+          "rms": 0.0,
+          "reference_rms": 0.021634015316467747,
+          "exact": true
+        },
+        "batch": {
+          "max_abs": 0.001495361328125,
+          "max_relative": 22.314285714285713,
+          "cosine": 0.9998503880612672,
+          "rms": 0.0003749483296448262,
+          "reference_rms": 0.021634015316467747,
+          "exact": false
+        },
+        "duplicate": {
+          "max_abs": 0.00115966796875,
+          "max_relative": 11.514285714285714,
+          "cosine": 0.9999000666296887,
+          "rms": 0.0003064228512923885,
+          "reference_rms": 0.021634015316467747,
+          "exact": false
+        }
+      },
+      "batch_vs_duplicate": {
+        "max_abs": 0.000732421875,
+        "max_relative": 39.87861271676301,
+        "cosine": 0.9999669168636505,
+        "rms": 0.00017587438978394358,
+        "reference_rms": 0.02160730970087952,
+        "exact": false
+      },
+      "duplicate_copies": {
+        "max_abs": 0.0,
+        "max_relative": 0.0,
+        "cosine": 1.0,
+        "rms": 0.0,
+        "reference_rms": 0.02161298847920791,
+        "exact": true
+      },
+      "stages": {
+        "mel_full": {
+          "max_abs": 1.9073486328125e-06,
+          "max_relative": 1.1839800864021307e-07,
+          "cosine": 1.0000000000000029,
+          "rms": 6.225502107943219e-08,
+          "reference_rms": 15.64381652201807,
+          "exact": false
+        },
+        "mel_chunk": {
+          "max_abs": 1.9073486328125e-06,
+          "max_relative": 1.1839800864021307e-07,
+          "cosine": 1.0000000000000022,
+          "rms": 6.133267348140795e-08,
+          "reference_rms": 15.658565099220443,
+          "exact": false
+        },
+        "encoder_input": {
+          "max_abs": 0.0,
+          "max_relative": 0.0,
+          "cosine": 1.0,
+          "rms": 0.0,
+          "reference_rms": 15.659252610230363,
+          "exact": true
+        },
+        "encoder_output": {
+          "max_abs": 0.00439453125,
+          "max_relative": 29.307692307692307,
+          "cosine": 0.9997274771763383,
+          "rms": 0.0006381769841711474,
+          "reference_rms": 0.027041968520031514,
+          "exact": false
+        },
+        "adapter_output": {
+          "max_abs": 0.00439453125,
+          "max_relative": 29.307692307692307,
+          "cosine": 0.9997274771763383,
+          "rms": 0.0006381769841711474,
+          "reference_rms": 0.027041968520031514,
+          "exact": false
+        },
+        "projection": {
+          "max_abs": 0.001495361328125,
+          "max_relative": 22.314285714285713,
+          "cosine": 0.9998503880612672,
+          "rms": 0.0003749483296448262,
+          "reference_rms": 0.021634015316467747,
+          "exact": false
+        }
+      },
+      "stage_noise": {
+        "mel_full": {
+          "max_abs": 1.9073486328125e-06,
+          "max_relative": 1.1839800864021307e-07,
+          "cosine": 1.0000000000000029,
+          "rms": 6.225502107943219e-08,
+          "reference_rms": 15.64381652201807,
+          "exact": false
+        },
+        "mel_chunk": {
+          "max_abs": 1.9073486328125e-06,
+          "max_relative": 1.1839800864021307e-07,
+          "cosine": 1.0000000000000022,
+          "rms": 6.133267348140795e-08,
+          "reference_rms": 15.658565099220443,
+          "exact": false
+        },
+        "encoder_input": {
+          "max_abs": 0.0,
+          "max_relative": 0.0,
+          "cosine": 1.0,
+          "rms": 0.0,
+          "reference_rms": 15.659252610230363,
+          "exact": true
+        },
+        "encoder_output": {
+          "max_abs": 0.003173828125,
+          "max_relative": 24.560439560439562,
+          "cosine": 0.99982001718198,
+          "rms": 0.000517618037084662,
+          "reference_rms": 0.027041968520031514,
+          "exact": false
+        },
+        "adapter_output": {
+          "max_abs": 0.003173828125,
+          "max_relative": 24.560439560439562,
+          "cosine": 0.99982001718198,
+          "rms": 0.000517618037084662,
+          "reference_rms": 0.027041968520031514,
+          "exact": false
+        },
+        "projection": {
+          "max_abs": 0.00115966796875,
+          "max_relative": 11.514285714285714,
+          "cosine": 0.9999000666296887,
+          "rms": 0.0003064228512923885,
+          "reference_rms": 0.021634015316467747,
+          "exact": false
+        }
+      }
+    },
+    "comparisons": {
+      "repeat": {
+        "min_cosine": 0.9999999999999997,
+        "max_abs": 0.0,
+        "max_relative": 0.0,
+        "max_rms": 0.0,
+        "exact_positions": 1500,
+        "positions": 1500
+      },
+      "batch": {
+        "min_cosine": 0.99507602370021,
+        "max_abs": 0.017333984375,
+        "max_relative": 2479.824742268041,
+        "max_rms": 0.004573041142739919,
+        "exact_positions": 1,
+        "positions": 1500
+      },
+      "duplicate": {
+        "min_cosine": 0.9956688227598116,
+        "max_abs": 0.0166015625,
+        "max_relative": 2467.378947368421,
+        "max_rms": 0.004053616150740356,
+        "exact_positions": 0,
+        "positions": 1500
+      }
+    },
+    "bins": [
+      {
+        "steps": [
+          1,
+          25
+        ],
+        "comparisons": {
+          "repeat": {
+            "min_cosine": 0.9999999999999997,
+            "mean_rms": 0.0,
+            "max_abs": 0.0
+          },
+          "batch": {
+            "min_cosine": 0.99507602370021,
+            "mean_rms": 0.00045276766199833367,
+            "max_abs": 0.017333984375
+          },
+          "duplicate": {
+            "min_cosine": 0.9956688227598116,
+            "mean_rms": 0.0004551673237385892,
+            "max_abs": 0.0166015625
+          }
+        }
+      },
+      {
+        "steps": [
+          26,
+          75
+        ],
+        "comparisons": {
+          "repeat": {
+            "min_cosine": 0.9999999999999997,
+            "mean_rms": 0.0,
+            "max_abs": 0.0
+          },
+          "batch": {
+            "min_cosine": 0.9974191355624556,
+            "mean_rms": 0.0004362662932545304,
+            "max_abs": 0.01171875
+          },
+          "duplicate": {
+            "min_cosine": 0.9971873166947228,
+            "mean_rms": 0.0004444598701735782,
+            "max_abs": 0.0146484375
+          }
+        }
+      },
+      {
+        "steps": [
+          76,
+          150
+        ],
+        "comparisons": {
+          "repeat": {
+            "min_cosine": 0.9999999999999998,
+            "mean_rms": 0.0,
+            "max_abs": 0.0
+          },
+          "batch": {
+            "min_cosine": 0.9998141768288651,
+            "mean_rms": 0.00022164941743831707,
+            "max_abs": 0.00179290771484375
+          },
+          "duplicate": {
+            "min_cosine": 0.9996745247551047,
+            "mean_rms": 0.00022415150699165332,
+            "max_abs": 0.002197265625
+          }
+        }
+      },
+      {
+        "steps": [
+          151,
+          250
+        ],
+        "comparisons": {
+          "repeat": {
+            "min_cosine": 0.9999999999999997,
+            "mean_rms": 0.0,
+            "max_abs": 0.0
+          },
+          "batch": {
+            "min_cosine": 0.9998849566746075,
+            "mean_rms": 0.00019510675172712883,
+            "max_abs": 0.0013427734375
+          },
+          "duplicate": {
+            "min_cosine": 0.9998963428931008,
+            "mean_rms": 0.00019315944724322332,
+            "max_abs": 0.001251220703125
+          }
+        }
+      },
+      {
+        "steps": [
+          251,
+          375
+        ],
+        "comparisons": {
+          "repeat": {
+            "min_cosine": 0.9999999999999998,
+            "mean_rms": 0.0,
+            "max_abs": 0.0
+          },
+          "batch": {
+            "min_cosine": 0.9999085057819825,
+            "mean_rms": 0.00019804466894264553,
+            "max_abs": 0.001220703125
+          },
+          "duplicate": {
+            "min_cosine": 0.9999063820844636,
+            "mean_rms": 0.00019706321287929184,
+            "max_abs": 0.001220703125
+          }
+        }
+      }
+    ]
+  }
+}

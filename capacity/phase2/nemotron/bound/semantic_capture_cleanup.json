@@ -1,0 +1,13 @@
+{
+  "owned": [
+    {
+      "pool": "/export/home4/wspang/fdb/capacity_runs/phase2/nemotron-bound/controls/servers/batched-semantic",
+      "launcher": 59756,
+      "start": 1796017844.311214,
+      "end": 1796018123.3863797,
+      "returncode": 143
+    }
+  ],
+  "server_stopped": true,
+  "end_wall": 1796018123.3864114
+}

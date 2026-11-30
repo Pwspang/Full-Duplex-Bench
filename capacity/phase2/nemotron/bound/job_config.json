@@ -1,0 +1,26 @@
+{
+  "gpu": {
+    "JobId": "74285",
+    "JobState": "RUNNING",
+    "Partition": "4RTXq",
+    "TimeLimit": "03:00:00",
+    "NumNodes": "1",
+    "NumCPUs": "32",
+    "NodeList": "node08",
+    "AllocTRES": "cpu=32,node=1,billing=32,gres/gpu=1",
+    "TresPerNode": "gres/gpu:1",
+    "Restarts": "0"
+  },
+  "client": {
+    "JobId": "74286",
+    "JobState": "RUNNING",
+    "Partition": "4RTXq",
+    "TimeLimit": "03:00:00",
+    "NumNodes": "1",
+    "NumCPUs": "16",
+    "NodeList": "node08",
+    "AllocTRES": "cpu=16,node=1,billing=16",
+    "TresPerNode": null,
+    "Restarts": "0"
+  }
+}

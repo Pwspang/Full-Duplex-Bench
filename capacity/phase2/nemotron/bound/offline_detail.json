@@ -1,0 +1,1848 @@
+{
+  "aligned": {
+    "records": 1500,
+    "by_session": {
+      "0": {
+        "repeat": {
+          "min_cosine": 0.9999999999999998,
+          "max_abs": 0.0,
+          "max_relative": 0.0,
+          "max_rms": 0.0,
+          "exact": 375,
+          "first_inexact": null,
+          "first_below_threshold": null,
+          "rms_by_bin": [
+            {
+              "steps": [
+                1,
+                25
+              ],
+              "mean_rms": 0.0
+            },
+            {
+              "steps": [
+                26,
+                75
+              ],
+              "mean_rms": 0.0
+            },
+            {
+              "steps": [
+                76,
+                150
+              ],
+              "mean_rms": 0.0
+            },
+            {
+              "steps": [
+                151,
+                250
+              ],
+              "mean_rms": 0.0
+            },
+            {
+              "steps": [
+                251,
+                375
+              ],
+              "mean_rms": 0.0
+            }
+          ]
+        },
+        "batch": {
+          "min_cosine": 0.9956688227598116,
+          "max_abs": 0.0166015625,
+          "max_relative": 1670.5431044101715,
+          "max_rms": 0.004053616150740356,
+          "exact": 0,
+          "first_inexact": 1,
+          "first_below_threshold": 13,
+          "rms_by_bin": [
+            {
+              "steps": [
+                1,
+                25
+              ],
+              "mean_rms": 0.0006778068284827816
+            },
+            {
+              "steps": [
+                26,
+                75
+              ],
+              "mean_rms": 0.00048224862711123686
+            },
+            {
+              "steps": [
+                76,
+                150
+              ],
+              "mean_rms": 0.000233635716164666
+            },
+            {
+              "steps": [
+                151,
+                250
+              ],
+              "mean_rms": 0.0002018714967422113
+            },
+            {
+              "steps": [
+                251,
+                375
+              ],
+              "mean_rms": 0.00020079917049099614
+            }
+          ]
+        },
+        "duplicate": {
+          "min_cosine": 0.9993928130522478,
+          "max_abs": 0.005859375,
+          "max_relative": 2044.3834364414215,
+          "max_rms": 0.001551155792614841,
+          "exact": 0,
+          "first_inexact": 1,
+          "first_below_threshold": 11,
+          "rms_by_bin": [
+            {
+              "steps": [
+                1,
+                25
+              ],
+              "mean_rms": 0.0004726281568384653
+            },
+            {
+              "steps": [
+                26,
+                75
+              ],
+              "mean_rms": 0.0004869589797404808
+            },
+            {
+              "steps": [
+                76,
+                150
+              ],
+              "mean_rms": 0.0002304424391209897
+            },
+            {
+              "steps": [
+                151,
+                250
+              ],
+              "mean_rms": 0.00020245940324764217
+            },
+            {
+              "steps": [
+                251,
+                375
+              ],
+              "mean_rms": 0.00020691751230618333
+            }
+          ]
+        },
+        "geometries_first_8": [
+          {
+            "step": 1,
+            "frame_idx": 0,
+            "window_col0": 0,
+            "mel_width": 1,
+            "drop": 0,
+            "audio_samples": 1280
+          },
+          {
+            "step": 2,
+            "frame_idx": 1,
+            "window_col0": 0,
+            "mel_width": 17,
+            "drop": 2,
+            "audio_samples": 2560
+          },
+          {
+            "step": 3,
+            "frame_idx": 2,
+            "window_col0": 0,
+            "mel_width": 17,
+            "drop": 2,
+            "audio_samples": 3840
+          },
+          {
+            "step": 4,
+            "frame_idx": 3,
+            "window_col0": 0,
+            "mel_width": 17,
+            "drop": 2,
+            "audio_samples": 5120
+          },
+          {
+            "step": 5,
+            "frame_idx": 4,
+            "window_col0": 8,
+            "mel_width": 17,
+            "drop": 2,
+            "audio_samples": 5120
+          },
+          {
+            "step": 6,
+            "frame_idx": 5,
+            "window_col0": 16,
+            "mel_width": 17,
+            "drop": 2,
+            "audio_samples": 5120
+          },
+          {
+            "step": 7,
+            "frame_idx": 6,
+            "window_col0": 24,
+            "mel_width": 17,
+            "drop": 2,
+            "audio_samples": 5120
+          },
+          {
+            "step": 8,
+            "frame_idx": 7,
+            "window_col0": 32,
+            "mel_width": 17,
+            "drop": 2,
+            "audio_samples": 5120
+          }
+        ]
+      },
+      "1": {
+        "repeat": {
+          "min_cosine": 0.9999999999999998,
+          "max_abs": 0.0,
+          "max_relative": 0.0,
+          "max_rms": 0.0,
+          "exact": 375,
+          "first_inexact": null,
+          "first_below_threshold": null,
+          "rms_by_bin": [
+            {
+              "steps": [
+                1,
+                25
+              ],
+              "mean_rms": 0.0
+            },
+            {
+              "steps": [
+                26,
+                75
+              ],
+              "mean_rms": 0.0
+            },
+            {
+              "steps": [
+                76,
+                150
+              ],
+              "mean_rms": 0.0
+            },
+            {
+              "steps": [
+                151,
+                250
+              ],
+              "mean_rms": 0.0
+            },
+            {
+              "steps": [
+                251,
+                375
+              ],
+              "mean_rms": 0.0
+            }
+          ]
+        },
+        "batch": {
+          "min_cosine": 0.9998344809108137,
+          "max_abs": 0.00189208984375,
+          "max_relative": 477.60869565217394,
+          "max_rms": 0.0004036966593620251,
+          "exact": 0,
+          "first_inexact": 1,
+          "first_below_threshold": 19,
+          "rms_by_bin": [
+            {
+              "steps": [
+                1,
+                25
+              ],
+              "mean_rms": 0.00021667569031367883
+            },
+            {
+              "steps": [
+                26,
+                75
+              ],
+              "mean_rms": 0.00022736888023270368
+            },
+            {
+              "steps": [
+                76,
+                150
+              ],
+              "mean_rms": 0.00020719648893703508
+            },
+            {
+              "steps": [
+                151,
+                250
+              ],
+              "mean_rms": 0.00018777400787736126
+            },
+            {
+              "steps": [
+                251,
+                375
+              ],
+              "mean_rms": 0.00018930814844466068
+            }
+          ]
+        },
+        "duplicate": {
+          "min_cosine": 0.9998220900795236,
+          "max_abs": 0.00154876708984375,
+          "max_relative": 563.8822913169861,
+          "max_rms": 0.00044492919660890846,
+          "exact": 0,
+          "first_inexact": 1,
+          "first_below_threshold": 19,
+          "rms_by_bin": [
+            {
+              "steps": [
+                1,
+                25
+              ],
+              "mean_rms": 0.0002332585224101999
+            },
+            {
+              "steps": [
+                26,
+                75
+              ],
+              "mean_rms": 0.00022836745622277073
+            },
+            {
+              "steps": [
+                76,
+                150
+              ],
+              "mean_rms": 0.00020677265959036115
+            },
+            {
+              "steps": [
+                151,
+                250
+              ],
+              "mean_rms": 0.00018847168714989843
+            },
+            {
+              "steps": [
+                251,
+                375
+              ],
+              "mean_rms": 0.00018628768680538225
+            }
+          ]
+        },
+        "geometries_first_8": [
+          {
+            "step": 1,
+            "frame_idx": 0,
+            "window_col0": 0,
+            "mel_width": 1,
+            "drop": 0,
+            "audio_samples": 1280
+          },
+          {
+            "step": 2,
+            "frame_idx": 1,
+            "window_col0": 0,
+            "mel_width": 17,
+            "drop": 2,
+            "audio_samples": 2560
+          },
+          {
+            "step": 3,
+            "frame_idx": 2,
+            "window_col0": 0,
+            "mel_width": 17,
+            "drop": 2,
+            "audio_samples": 3840
+          },
+          {
+            "step": 4,
+            "frame_idx": 3,
+            "window_col0": 0,
+            "mel_width": 17,
+            "drop": 2,
+            "audio_samples": 5120
+          },
+          {
+            "step": 5,
+            "frame_idx": 4,
+            "window_col0": 8,
+            "mel_width": 17,
+            "drop": 2,
+            "audio_samples": 5120
+          },
+          {
+            "step": 6,
+            "frame_idx": 5,
+            "window_col0": 16,
+            "mel_width": 17,
+            "drop": 2,
+            "audio_samples": 5120
+          },
+          {
+            "step": 7,
+            "frame_idx": 6,
+            "window_col0": 24,
+            "mel_width": 17,
+            "drop": 2,
+            "audio_samples": 5120
+          },
+          {
+            "step": 8,
+            "frame_idx": 7,
+            "window_col0": 32,
+            "mel_width": 17,
+            "drop": 2,
+            "audio_samples": 5120
+          }
+        ]
+      },
+      "2": {
+        "repeat": {
+          "min_cosine": 0.9999999999999997,
+          "max_abs": 0.0,
+          "max_relative": 0.0,
+          "max_rms": 0.0,
+          "exact": 375,
+          "first_inexact": null,
+          "first_below_threshold": null,
+          "rms_by_bin": [
+            {
+              "steps": [
+                1,
+                25
+              ],
+              "mean_rms": 0.0
+            },
+            {
+              "steps": [
+                26,
+                75
+              ],
+              "mean_rms": 0.0
+            },
+            {
+              "steps": [
+                76,
+                150
+              ],
+              "mean_rms": 0.0
+            },
+            {
+              "steps": [
+                151,
+                250
+              ],
+              "mean_rms": 0.0
+            },
+            {
+              "steps": [
+                251,
+                375
+              ],
+              "mean_rms": 0.0
+            }
+          ]
+        },
+        "batch": {
+          "min_cosine": 0.9998135856324817,
+          "max_abs": 0.001708984375,
+          "max_relative": 530.388206243515,
+          "max_rms": 0.0004398081279200214,
+          "exact": 0,
+          "first_inexact": 1,
+          "first_below_threshold": 5,
+          "rms_by_bin": [
+            {
+              "steps": [
+                1,
+                25
+              ],
+              "mean_rms": 0.00024246200784918602
+            },
+            {
+              "steps": [
+                26,
+                75
+              ],
+              "mean_rms": 0.0002487405490459671
+            },
+            {
+              "steps": [
+                76,
+                150
+              ],
+              "mean_rms": 0.00020569975889530437
+            },
+            {
+              "steps": [
+                151,
+                250
+              ],
+              "mean_rms": 0.00019290611363311533
+            },
+            {
+              "steps": [
+                251,
+                375
+              ],
+              "mean_rms": 0.0001954620125881761
+            }
+          ]
+        },
+        "duplicate": {
+          "min_cosine": 0.9998295246008426,
+          "max_abs": 0.001708984375,
+          "max_relative": 519.338995218277,
+          "max_rms": 0.00044787677007850405,
+          "exact": 0,
+          "first_inexact": 1,
+          "first_below_threshold": 10,
+          "rms_by_bin": [
+            {
+              "steps": [
+                1,
+                25
+              ],
+              "mean_rms": 0.000234123738860484
+            },
+            {
+              "steps": [
+                26,
+                75
+              ],
+              "mean_rms": 0.00025821683869276755
+            },
+            {
+              "steps": [
+                76,
+                150
+              ],
+              "mean_rms": 0.000200707135591275
+            },
+            {
+              "steps": [
+                151,
+                250
+              ],
+              "mean_rms": 0.00019116453187558897
+            },
+            {
+              "steps": [
+                251,
+                375
+              ],
+              "mean_rms": 0.00019616100266252453
+            }
+          ]
+        },
+        "geometries_first_8": [
+          {
+            "step": 1,
+            "frame_idx": 0,
+            "window_col0": 0,
+            "mel_width": 1,
+            "drop": 0,
+            "audio_samples": 1280
+          },
+          {
+            "step": 2,
+            "frame_idx": 1,
+            "window_col0": 0,
+            "mel_width": 17,
+            "drop": 2,
+            "audio_samples": 2560
+          },
+          {
+            "step": 3,
+            "frame_idx": 2,
+            "window_col0": 0,
+            "mel_width": 17,
+            "drop": 2,
+            "audio_samples": 3840
+          },
+          {
+            "step": 4,
+            "frame_idx": 3,
+            "window_col0": 0,
+            "mel_width": 17,
+            "drop": 2,
+            "audio_samples": 5120
+          },
+          {
+            "step": 5,
+            "frame_idx": 4,
+            "window_col0": 8,
+            "mel_width": 17,
+            "drop": 2,
+            "audio_samples": 5120
+          },
+          {
+            "step": 6,
+            "frame_idx": 5,
+            "window_col0": 16,
+            "mel_width": 17,
+            "drop": 2,
+            "audio_samples": 5120
+          },
+          {
+            "step": 7,
+            "frame_idx": 6,
+            "window_col0": 24,
+            "mel_width": 17,
+            "drop": 2,
+            "audio_samples": 5120
+          },
+          {
+            "step": 8,
+            "frame_idx": 7,
+            "window_col0": 32,
+            "mel_width": 17,
+            "drop": 2,
+            "audio_samples": 5120
+          }
+        ]
+      },
+      "3": {
+        "repeat": {
+          "min_cosine": 0.9999999999999998,
+          "max_abs": 0.0,
+          "max_relative": 0.0,
+          "max_rms": 0.0,
+          "exact": 375,
+          "first_inexact": null,
+          "first_below_threshold": null,
+          "rms_by_bin": [
+            {
+              "steps": [
+                1,
+                25
+              ],
+              "mean_rms": 0.0
+            },
+            {
+              "steps": [
+                26,
+                75
+              ],
+              "mean_rms": 0.0
+            },
+            {
+              "steps": [
+                76,
+                150
+              ],
+              "mean_rms": 0.0
+            },
+            {
+              "steps": [
+                151,
+                250
+              ],
+              "mean_rms": 0.0
+            },
+            {
+              "steps": [
+                251,
+                375
+              ],
+              "mean_rms": 0.0
+            }
+          ]
+        },
+        "batch": {
+          "min_cosine": 0.9961767779983575,
+          "max_abs": 0.014404296875,
+          "max_relative": 1279.0,
+          "max_rms": 0.003744136278905223,
+          "exact": 0,
+          "first_inexact": 1,
+          "first_below_threshold": 13,
+          "rms_by_bin": [
+            {
+              "steps": [
+                1,
+                25
+              ],
+              "mean_rms": 0.00046355242652145807
+            },
+            {
+              "steps": [
+                26,
+                75
+              ],
+              "mean_rms": 0.0007185534008601244
+            },
+            {
+              "steps": [
+                76,
+                150
+              ],
+              "mean_rms": 0.00028712354081128754
+            },
+            {
+              "steps": [
+                151,
+                250
+              ],
+              "mean_rms": 0.0002020967905181501
+            },
+            {
+              "steps": [
+                251,
+                375
+              ],
+              "mean_rms": 0.00020628015130034645
+            }
+          ]
+        },
+        "duplicate": {
+          "min_cosine": 0.9958867008260687,
+          "max_abs": 0.0089111328125,
+          "max_relative": 2502.1111111111113,
+          "max_rms": 0.002342850740341398,
+          "exact": 0,
+          "first_inexact": 1,
+          "first_below_threshold": 13,
+          "rms_by_bin": [
+            {
+              "steps": [
+                1,
+                25
+              ],
+              "mean_rms": 0.0004807718970869823
+            },
+            {
+              "steps": [
+                26,
+                75
+              ],
+              "mean_rms": 0.000773047951631646
+            },
+            {
+              "steps": [
+                76,
+                150
+              ],
+              "mean_rms": 0.00029087302521551406
+            },
+            {
+              "steps": [
+                151,
+                250
+              ],
+              "mean_rms": 0.00020528813467672962
+            },
+            {
+              "steps": [
+                251,
+                375
+              ],
+              "mean_rms": 0.00020298199166977093
+            }
+          ]
+        },
+        "geometries_first_8": [
+          {
+            "step": 1,
+            "frame_idx": 0,
+            "window_col0": 0,
+            "mel_width": 1,
+            "drop": 0,
+            "audio_samples": 1280
+          },
+          {
+            "step": 2,
+            "frame_idx": 1,
+            "window_col0": 0,
+            "mel_width": 17,
+            "drop": 2,
+            "audio_samples": 2560
+          },
+          {
+            "step": 3,
+            "frame_idx": 2,
+            "window_col0": 0,
+            "mel_width": 17,
+            "drop": 2,
+            "audio_samples": 3840
+          },
+          {
+            "step": 4,
+            "frame_idx": 3,
+            "window_col0": 0,
+            "mel_width": 17,
+            "drop": 2,
+            "audio_samples": 5120
+          },
+          {
+            "step": 5,
+            "frame_idx": 4,
+            "window_col0": 8,
+            "mel_width": 17,
+            "drop": 2,
+            "audio_samples": 5120
+          },
+          {
+            "step": 6,
+            "frame_idx": 5,
+            "window_col0": 16,
+            "mel_width": 17,
+            "drop": 2,
+            "audio_samples": 5120
+          },
+          {
+            "step": 7,
+            "frame_idx": 6,
+            "window_col0": 24,
+            "mel_width": 17,
+            "drop": 2,
+            "audio_samples": 5120
+          },
+          {
+            "step": 8,
+            "frame_idx": 7,
+            "window_col0": 32,
+            "mel_width": 17,
+            "drop": 2,
+            "audio_samples": 5120
+          }
+        ]
+      }
+    },
+    "intermediate": {
+      "mel_full": {
+        "stages": {
+          "min_cosine": 0.9999999999999989,
+          "max_abs": 1.9073486328125e-06,
+          "max_rms": 1.0581318910105163e-07
+        },
+        "stage_noise": {
+          "min_cosine": 0.9999999999999989,
+          "max_abs": 1.9073486328125e-06,
+          "max_rms": 1.0581318910105163e-07
+        }
+      },
+      "mel_chunk": {
+        "stages": {
+          "min_cosine": 0.9999999999999999,
+          "max_abs": 1.9073486328125e-06,
+          "max_rms": 1.1564999820534371e-07
+        },
+        "stage_noise": {
+          "min_cosine": 0.9999999999999999,
+          "max_abs": 1.9073486328125e-06,
+          "max_rms": 1.1564999820534371e-07
+        }
+      },
+      "encoder_input": {
+        "stages": {
+          "min_cosine": 0.9999999999999994,
+          "max_abs": 0.0,
+          "max_rms": 0.0
+        },
+        "stage_noise": {
+          "min_cosine": 0.9999999999999994,
+          "max_abs": 0.0,
+          "max_rms": 0.0
+        }
+      },
+      "encoder_output": {
+        "stages": {
+          "min_cosine": 0.9950290697251865,
+          "max_abs": 0.029541015625,
+          "max_rms": 0.006968627190197967
+        },
+        "stage_noise": {
+          "min_cosine": 0.9946908166053666,
+          "max_abs": 0.01513671875,
+          "max_rms": 0.004030736942231719
+        }
+      },
+      "adapter_output": {
+        "stages": {
+          "min_cosine": 0.9950290697251865,
+          "max_abs": 0.029541015625,
+          "max_rms": 0.006968627190197967
+        },
+        "stage_noise": {
+          "min_cosine": 0.9946908166053666,
+          "max_abs": 0.01513671875,
+          "max_rms": 0.004030736942231719
+        }
+      },
+      "projection": {
+        "stages": {
+          "min_cosine": 0.9956688227598116,
+          "max_abs": 0.0166015625,
+          "max_rms": 0.004053616150740356
+        },
+        "stage_noise": {
+          "min_cosine": 0.9958867008260687,
+          "max_abs": 0.0089111328125,
+          "max_rms": 0.002342850740341398
+        }
+      }
+    },
+    "duplicate_copies_exact": true,
+    "cache_lengths_exact": {
+      "repeat": true,
+      "batch": true,
+      "duplicate": true
+    },
+    "cache_channel": {
+      "repeat": {
+        "max_abs": 0.0,
+        "min_cosine": 0.9999999999999997
+      },
+      "batch": {
+        "max_abs": 0.0224609375,
+        "min_cosine": 0.9999085162871002
+      },
+      "duplicate": {
+        "max_abs": 0.02392578125,
+        "min_cosine": 0.9999201497202005
+      }
+    }
+  },
+  "heterogeneous": {
+    "records": 1500,
+    "by_session": {
+      "0": {
+        "repeat": {
+          "min_cosine": 0.9999999999999998,
+          "max_abs": 0.0,
+          "max_relative": 0.0,
+          "max_rms": 0.0,
+          "exact": 375,
+          "first_inexact": null,
+          "first_below_threshold": null,
+          "rms_by_bin": [
+            {
+              "steps": [
+                1,
+                25
+              ],
+              "mean_rms": 0.0
+            },
+            {
+              "steps": [
+                26,
+                75
+              ],
+              "mean_rms": 0.0
+            },
+            {
+              "steps": [
+                76,
+                150
+              ],
+              "mean_rms": 0.0
+            },
+            {
+              "steps": [
+                151,
+                250
+              ],
+              "mean_rms": 0.0
+            },
+            {
+              "steps": [
+                251,
+                375
+              ],
+              "mean_rms": 0.0
+            }
+          ]
+        },
+        "batch": {
+          "min_cosine": 0.99507602370021,
+          "max_abs": 0.017333984375,
+          "max_relative": 2479.824742268041,
+          "max_rms": 0.004573041142739919,
+          "exact": 1,
+          "first_inexact": 2,
+          "first_below_threshold": 10,
+          "rms_by_bin": [
+            {
+              "steps": [
+                1,
+                25
+              ],
+              "mean_rms": 0.0007658778557630156
+            },
+            {
+              "steps": [
+                26,
+                75
+              ],
+              "mean_rms": 0.00042956216220526076
+            },
+            {
+              "steps": [
+                76,
+                150
+              ],
+              "mean_rms": 0.00022911813764966006
+            },
+            {
+              "steps": [
+                151,
+                250
+              ],
+              "mean_rms": 0.00020062695926626923
+            },
+            {
+              "steps": [
+                251,
+                375
+              ],
+              "mean_rms": 0.00020160733172588498
+            }
+          ]
+        },
+        "duplicate": {
+          "min_cosine": 0.9993928130522478,
+          "max_abs": 0.005859375,
+          "max_relative": 2044.3834364414215,
+          "max_rms": 0.001551155792614841,
+          "exact": 0,
+          "first_inexact": 1,
+          "first_below_threshold": 11,
+          "rms_by_bin": [
+            {
+              "steps": [
+                1,
+                25
+              ],
+              "mean_rms": 0.0004726281568384653
+            },
+            {
+              "steps": [
+                26,
+                75
+              ],
+              "mean_rms": 0.0004869589797404808
+            },
+            {
+              "steps": [
+                76,
+                150
+              ],
+              "mean_rms": 0.0002304424391209897
+            },
+            {
+              "steps": [
+                151,
+                250
+              ],
+              "mean_rms": 0.00020245940324764217
+            },
+            {
+              "steps": [
+                251,
+                375
+              ],
+              "mean_rms": 0.00020691751230618333
+            }
+          ]
+        },
+        "geometries_first_8": [
+          {
+            "step": 1,
+            "frame_idx": 0,
+            "window_col0": 0,
+            "mel_width": 1,
+            "drop": 0,
+            "audio_samples": 1280
+          },
+          {
+            "step": 2,
+            "frame_idx": 1,
+            "window_col0": 0,
+            "mel_width": 17,
+            "drop": 2,
+            "audio_samples": 2560
+          },
+          {
+            "step": 3,
+            "frame_idx": 2,
+            "window_col0": 0,
+            "mel_width": 17,
+            "drop": 2,
+            "audio_samples": 3840
+          },
+          {
+            "step": 4,
+            "frame_idx": 3,
+            "window_col0": 0,
+            "mel_width": 17,
+            "drop": 2,
+            "audio_samples": 5120
+          },
+          {
+            "step": 5,
+            "frame_idx": 4,
+            "window_col0": 8,
+            "mel_width": 17,
+            "drop": 2,
+            "audio_samples": 5120
+          },
+          {
+            "step": 6,
+            "frame_idx": 5,
+            "window_col0": 16,
+            "mel_width": 17,
+            "drop": 2,
+            "audio_samples": 5120
+          },
+          {
+            "step": 7,
+            "frame_idx": 6,
+            "window_col0": 24,
+            "mel_width": 17,
+            "drop": 2,
+            "audio_samples": 5120
+          },
+          {
+            "step": 8,
+            "frame_idx": 7,
+            "window_col0": 32,
+            "mel_width": 17,
+            "drop": 2,
+            "audio_samples": 5120
+          }
+        ]
+      },
+      "1": {
+        "repeat": {
+          "min_cosine": 0.9999999999999997,
+          "max_abs": 0.0,
+          "max_relative": 0.0,
+          "max_rms": 0.0,
+          "exact": 375,
+          "first_inexact": null,
+          "first_below_threshold": null,
+          "rms_by_bin": [
+            {
+              "steps": [
+                1,
+                25
+              ],
+              "mean_rms": 0.0
+            },
+            {
+              "steps": [
+                26,
+                75
+              ],
+              "mean_rms": 0.0
+            },
+            {
+              "steps": [
+                76,
+                150
+              ],
+              "mean_rms": 0.0
+            },
+            {
+              "steps": [
+                151,
+                250
+              ],
+              "mean_rms": 0.0
+            },
+            {
+              "steps": [
+                251,
+                375
+              ],
+              "mean_rms": 0.0
+            }
+          ]
+        },
+        "batch": {
+          "min_cosine": 0.9998503880612672,
+          "max_abs": 0.001495361328125,
+          "max_relative": 743.672251701355,
+          "max_rms": 0.0003749483296448262,
+          "exact": 0,
+          "first_inexact": 1,
+          "first_below_threshold": 3,
+          "rms_by_bin": [
+            {
+              "steps": [
+                1,
+                25
+              ],
+              "mean_rms": 0.00023402604286575375
+            },
+            {
+              "steps": [
+                26,
+                75
+              ],
+              "mean_rms": 0.00021825180761753826
+            },
+            {
+              "steps": [
+                76,
+                150
+              ],
+              "mean_rms": 0.0002034950479058874
+            },
+            {
+              "steps": [
+                151,
+                250
+              ],
+              "mean_rms": 0.00018424728740293165
+            },
+            {
+              "steps": [
+                251,
+                375
+              ],
+              "mean_rms": 0.00018829722053220876
+            }
+          ]
+        },
+        "duplicate": {
+          "min_cosine": 0.9998299673325891,
+          "max_abs": 0.0015869140625,
+          "max_relative": 650.0982658959538,
+          "max_rms": 0.0004044625943779578,
+          "exact": 0,
+          "first_inexact": 1,
+          "first_below_threshold": 8,
+          "rms_by_bin": [
+            {
+              "steps": [
+                1,
+                25
+              ],
+              "mean_rms": 0.000231782426334803
+            },
+            {
+              "steps": [
+                26,
+                75
+              ],
+              "mean_rms": 0.0002214185386251104
+            },
+            {
+              "steps": [
+                76,
+                150
+              ],
+              "mean_rms": 0.00020522399945836601
+            },
+            {
+              "steps": [
+                151,
+                250
+              ],
+              "mean_rms": 0.0001839104884702113
+            },
+            {
+              "steps": [
+                251,
+                375
+              ],
+              "mean_rms": 0.0001895635625638287
+            }
+          ]
+        },
+        "geometries_first_8": [
+          {
+            "step": 1,
+            "frame_idx": 1,
+            "window_col0": 0,
+            "mel_width": 17,
+            "drop": 2,
+            "audio_samples": 2560
+          },
+          {
+            "step": 2,
+            "frame_idx": 2,
+            "window_col0": 0,
+            "mel_width": 17,
+            "drop": 2,
+            "audio_samples": 3840
+          },
+          {
+            "step": 3,
+            "frame_idx": 3,
+            "window_col0": 0,
+            "mel_width": 17,
+            "drop": 2,
+            "audio_samples": 5120
+          },
+          {
+            "step": 4,
+            "frame_idx": 4,
+            "window_col0": 8,
+            "mel_width": 17,
+            "drop": 2,
+            "audio_samples": 5120
+          },
+          {
+            "step": 5,
+            "frame_idx": 5,
+            "window_col0": 16,
+            "mel_width": 17,
+            "drop": 2,
+            "audio_samples": 5120
+          },
+          {
+            "step": 6,
+            "frame_idx": 6,
+            "window_col0": 24,
+            "mel_width": 17,
+            "drop": 2,
+            "audio_samples": 5120
+          },
+          {
+            "step": 7,
+            "frame_idx": 7,
+            "window_col0": 32,
+            "mel_width": 17,
+            "drop": 2,
+            "audio_samples": 5120
+          },
+          {
+            "step": 8,
+            "frame_idx": 8,
+            "window_col0": 40,
+            "mel_width": 17,
+            "drop": 2,
+            "audio_samples": 5120
+          }
+        ]
+      },
+      "2": {
+        "repeat": {
+          "min_cosine": 0.9999999999999997,
+          "max_abs": 0.0,
+          "max_relative": 0.0,
+          "max_rms": 0.0,
+          "exact": 375,
+          "first_inexact": null,
+          "first_below_threshold": null,
+          "rms_by_bin": [
+            {
+              "steps": [
+                1,
+                25
+              ],
+              "mean_rms": 0.0
+            },
+            {
+              "steps": [
+                26,
+                75
+              ],
+              "mean_rms": 0.0
+            },
+            {
+              "steps": [
+                76,
+                150
+              ],
+              "mean_rms": 0.0
+            },
+            {
+              "steps": [
+                151,
+                250
+              ],
+              "mean_rms": 0.0
+            },
+            {
+              "steps": [
+                251,
+                375
+              ],
+              "mean_rms": 0.0
+            }
+          ]
+        },
+        "batch": {
+          "min_cosine": 0.9998141768288651,
+          "max_abs": 0.00179290771484375,
+          "max_relative": 744.1658526659012,
+          "max_rms": 0.00044110045817750314,
+          "exact": 0,
+          "first_inexact": 1,
+          "first_below_threshold": 10,
+          "rms_by_bin": [
+            {
+              "steps": [
+                1,
+                25
+              ],
+              "mean_rms": 0.00024274789834761464
+            },
+            {
+              "steps": [
+                26,
+                75
+              ],
+              "mean_rms": 0.000261045862981175
+            },
+            {
+              "steps": [
+                76,
+                150
+              ],
+              "mean_rms": 0.00020318376746837863
+            },
+            {
+              "steps": [
+                151,
+                250
+              ],
+              "mean_rms": 0.00019286863706785006
+            },
+            {
+              "steps": [
+                251,
+                375
+              ],
+              "mean_rms": 0.000194582986674322
+            }
+          ]
+        },
+        "duplicate": {
+          "min_cosine": 0.9997891899606999,
+          "max_abs": 0.0020751953125,
+          "max_relative": 389.3990069627762,
+          "max_rms": 0.00048435282862019174,
+          "exact": 0,
+          "first_inexact": 1,
+          "first_below_threshold": 10,
+          "rms_by_bin": [
+            {
+              "steps": [
+                1,
+                25
+              ],
+              "mean_rms": 0.0002500777344234217
+            },
+            {
+              "steps": [
+                26,
+                75
+              ],
+              "mean_rms": 0.0002742379867648496
+            },
+            {
+              "steps": [
+                76,
+                150
+              ],
+              "mean_rms": 0.00020914127001150237
+            },
+            {
+              "steps": [
+                151,
+                250
+              ],
+              "mean_rms": 0.00019027690331140733
+            },
+            {
+              "steps": [
+                251,
+                375
+              ],
+              "mean_rms": 0.00019609384751833602
+            }
+          ]
+        },
+        "geometries_first_8": [
+          {
+            "step": 1,
+            "frame_idx": 5,
+            "window_col0": 16,
+            "mel_width": 17,
+            "drop": 2,
+            "audio_samples": 5120
+          },
+          {
+            "step": 2,
+            "frame_idx": 6,
+            "window_col0": 24,
+            "mel_width": 17,
+            "drop": 2,
+            "audio_samples": 5120
+          },
+          {
+            "step": 3,
+            "frame_idx": 7,
+            "window_col0": 32,
+            "mel_width": 17,
+            "drop": 2,
+            "audio_samples": 5120
+          },
+          {
+            "step": 4,
+            "frame_idx": 8,
+            "window_col0": 40,
+            "mel_width": 17,
+            "drop": 2,
+            "audio_samples": 5120
+          },
+          {
+            "step": 5,
+            "frame_idx": 9,
+            "window_col0": 48,
+            "mel_width": 17,
+            "drop": 2,
+            "audio_samples": 5120
+          },
+          {
+            "step": 6,
+            "frame_idx": 10,
+            "window_col0": 56,
+            "mel_width": 17,
+            "drop": 2,
+            "audio_samples": 5120
+          },
+          {
+            "step": 7,
+            "frame_idx": 11,
+            "window_col0": 64,
+            "mel_width": 17,
+            "drop": 2,
+            "audio_samples": 5120
+          },
+          {
+            "step": 8,
+            "frame_idx": 12,
+            "window_col0": 72,
+            "mel_width": 17,
+            "drop": 2,
+            "audio_samples": 5120
+          }
+        ]
+      },
+      "3": {
+        "repeat": {
+          "min_cosine": 0.9999999999999997,
+          "max_abs": 0.0,
+          "max_relative": 0.0,
+          "max_rms": 0.0,
+          "exact": 375,
+          "first_inexact": null,
+          "first_below_threshold": null,
+          "rms_by_bin": [
+            {
+              "steps": [
+                1,
+                25
+              ],
+              "mean_rms": 0.0
+            },
+            {
+              "steps": [
+                26,
+                75
+              ],
+              "mean_rms": 0.0
+            },
+            {
+              "steps": [
+                76,
+                150
+              ],
+              "mean_rms": 0.0
+            },
+            {
+              "steps": [
+                151,
+                250
+              ],
+              "mean_rms": 0.0
+            },
+            {
+              "steps": [
+                251,
+                375
+              ],
+              "mean_rms": 0.0
+            }
+          ]
+        },
+        "batch": {
+          "min_cosine": 0.9974191355624556,
+          "max_abs": 0.01171875,
+          "max_relative": 2275.357894736842,
+          "max_rms": 0.003174692122110033,
+          "exact": 0,
+          "first_inexact": 1,
+          "first_below_threshold": 4,
+          "rms_by_bin": [
+            {
+              "steps": [
+                1,
+                25
+              ],
+              "mean_rms": 0.0005684188510169511
+            },
+            {
+              "steps": [
+                26,
+                75
+              ],
+              "mean_rms": 0.0008362053402141476
+            },
+            {
+              "steps": [
+                76,
+                150
+              ],
+              "mean_rms": 0.0002508007167293422
+            },
+            {
+              "steps": [
+                151,
+                250
+              ],
+              "mean_rms": 0.00020268412317146447
+            },
+            {
+              "steps": [
+                251,
+                375
+              ],
+              "mean_rms": 0.00020769113683816637
+            }
+          ]
+        },
+        "duplicate": {
+          "min_cosine": 0.9960837661647616,
+          "max_abs": 0.012451171875,
+          "max_relative": 1326.8105263157895,
+          "max_rms": 0.003070862665331382,
+          "exact": 0,
+          "first_inexact": 1,
+          "first_below_threshold": 5,
+          "rms_by_bin": [
+            {
+              "steps": [
+                1,
+                25
+              ],
+              "mean_rms": 0.000574177412043619
+            },
+            {
+              "steps": [
+                26,
+                75
+              ],
+              "mean_rms": 0.0008124315231876147
+            },
+            {
+              "steps": [
+                76,
+                150
+              ],
+              "mean_rms": 0.0002524060267077591
+            },
+            {
+              "steps": [
+                151,
+                250
+              ],
+              "mean_rms": 0.00020520252783725286
+            },
+            {
+              "steps": [
+                251,
+                375
+              ],
+              "mean_rms": 0.00020924873106821054
+            }
+          ]
+        },
+        "geometries_first_8": [
+          {
+            "step": 1,
+            "frame_idx": 17,
+            "window_col0": 112,
+            "mel_width": 17,
+            "drop": 2,
+            "audio_samples": 5120
+          },
+          {
+            "step": 2,
+            "frame_idx": 18,
+            "window_col0": 120,
+            "mel_width": 17,
+            "drop": 2,
+            "audio_samples": 5120
+          },
+          {
+            "step": 3,
+            "frame_idx": 19,
+            "window_col0": 128,
+            "mel_width": 17,
+            "drop": 2,
+            "audio_samples": 5120
+          },
+          {
+            "step": 4,
+            "frame_idx": 20,
+            "window_col0": 136,
+            "mel_width": 17,
+            "drop": 2,
+            "audio_samples": 5120
+          },
+          {
+            "step": 5,
+            "frame_idx": 21,
+            "window_col0": 144,
+            "mel_width": 17,
+            "drop": 2,
+            "audio_samples": 5120
+          },
+          {
+            "step": 6,
+            "frame_idx": 22,
+            "window_col0": 152,
+            "mel_width": 17,
+            "drop": 2,
+            "audio_samples": 5120
+          },
+          {
+            "step": 7,
+            "frame_idx": 23,
+            "window_col0": 160,
+            "mel_width": 17,
+            "drop": 2,
+            "audio_samples": 5120
+          },
+          {
+            "step": 8,
+            "frame_idx": 24,
+            "window_col0": 168,
+            "mel_width": 17,
+            "drop": 2,
+            "audio_samples": 5120
+          }
+        ]
+      }
+    },
+    "intermediate": {
+      "mel_full": {
+        "stages": {
+          "min_cosine": 0.9999999999999989,
+          "max_abs": 1.9073486328125e-06,
+          "max_rms": 1.0581318910105163e-07
+        },
+        "stage_noise": {
+          "min_cosine": 0.9999999999999989,
+          "max_abs": 1.9073486328125e-06,
+          "max_rms": 1.0581318910105163e-07
+        }
+      },
+      "mel_chunk": {
+        "stages": {
+          "min_cosine": 1.0,
+          "max_abs": 1.9073486328125e-06,
+          "max_rms": 1.1564999820534371e-07
+        },
+        "stage_noise": {
+          "min_cosine": 1.0,
+          "max_abs": 1.9073486328125e-06,
+          "max_rms": 1.1564999820534371e-07
+        }
+      },
+      "encoder_input": {
+        "stages": {
+          "min_cosine": 0.9999999999999994,
+          "max_abs": 0.0,
+          "max_rms": 0.0
+        },
+        "stage_noise": {
+          "min_cosine": 0.9999999999999994,
+          "max_abs": 0.0,
+          "max_rms": 0.0
+        }
+      },
+      "encoder_output": {
+        "stages": {
+          "min_cosine": 0.9944484668558689,
+          "max_abs": 0.0263671875,
+          "max_rms": 0.007825581419966652
+        },
+        "stage_noise": {
+          "min_cosine": 0.995114871627215,
+          "max_abs": 0.02001953125,
+          "max_rms": 0.005252997571736714
+        }
+      },
+      "adapter_output": {
+        "stages": {
+          "min_cosine": 0.9944484668558689,
+          "max_abs": 0.0263671875,
+          "max_rms": 0.007825581419966652
+        },
+        "stage_noise": {
+          "min_cosine": 0.995114871627215,
+          "max_abs": 0.02001953125,
+          "max_rms": 0.005252997571736714
+        }
+      },
+      "projection": {
+        "stages": {
+          "min_cosine": 0.99507602370021,
+          "max_abs": 0.017333984375,
+          "max_rms": 0.004573041142739919
+        },
+        "stage_noise": {
+          "min_cosine": 0.9960837661647616,
+          "max_abs": 0.012451171875,
+          "max_rms": 0.003070862665331382
+        }
+      }
+    },
+    "duplicate_copies_exact": true,
+    "cache_lengths_exact": {
+      "repeat": true,
+      "batch": true,
+      "duplicate": true
+    },
+    "cache_channel": {
+      "repeat": {
+        "max_abs": 0.0,
+        "min_cosine": 0.9999999999999999
+      },
+      "batch": {
+        "max_abs": 0.01953125,
+        "min_cosine": 0.9998961868721488
+      },
+      "duplicate": {
+        "max_abs": 0.019927978515625,
+        "min_cosine": 0.9999183629429353
+      }
+    }
+  }
+}

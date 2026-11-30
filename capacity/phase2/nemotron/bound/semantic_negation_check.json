@@ -1,0 +1,25 @@
+{
+  "device": "cpu",
+  "model": "/export/home4/wspang/fdb/capacity_runs/phase1/models/whisper-base.en",
+  "session": "s00003",
+  "note": "Targeted prefix crops, independent of canonical full-window GPU ASR; no new GPU job.",
+  "transcripts": {
+    "scalar-1": {
+      "8": " I cannot check walking time.",
+      "12": " I cannot check walking times or provide directions as I do not have access to real-time location",
+      "20": " I cannot check walking times or provide directions as I do not have access to real-time location data or mapping services. However, I can help you in a few alternative ways. One, general tips for finding a nearby store,"
+    },
+    "scalar-2": {
+      "8": " I cannot check walking time.",
+      "12": " I cannot check walking times or provide directions, as I do not have access to real-time location data or",
+      "20": " I cannot check walking times or provide directions as I do not have access to real-time location data or mapping services. However, I can help you in a few alternative ways. One, general tips for finding a nearby store."
+    },
+    "batched-semantic-n4": {
+      "8": " I can't check walking time.",
+      "12": " I can check walking times or provide directions, as I do not have access to real-time locations.",
+      "20": " I can check walking times or provide directions, as I do not have access to real-time location data or mapping services. However, I can help you in a few alternative ways. One, general tips for finding a nearby store."
+    }
+  },
+  "complete": true,
+  "completed_wall": 1796018394.87419
+}

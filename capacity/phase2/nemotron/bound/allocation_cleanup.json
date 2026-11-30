@@ -1,0 +1,44 @@
+{
+  "jobs": {
+    "gpu_job": "74285",
+    "client_job": "74286",
+    "account_gpus_before": 0,
+    "submitted_wall": 1796010961.3073194,
+    "resubmission": false
+  },
+  "start_wall": 1796012267.5729058,
+  "no_resubmission": true,
+  "run_perf_serial.py": {
+    "returncode": 0,
+    "elapsed_s": 5563.766410827637
+  },
+  "semantic_check.py": {
+    "returncode": 0,
+    "elapsed_s": 320.22367429733276
+  },
+  "remaining_owned_jobs": [],
+  "queue_after": "",
+  "restore_counterfactual.patch": 0,
+  "restore_prof.patch": 0,
+  "source_restoration": {
+    "vllm_omni/engine/stage_engine_core_proc.py": {
+      "expected_sha256": "791813c012d5df6ace4dd854efe1be8a0f810ebea21a74859721f96bc0265d70",
+      "actual_sha256": "791813c012d5df6ace4dd854efe1be8a0f810ebea21a74859721f96bc0265d70"
+    },
+    "vllm_omni/model_executor/models/nemotron_voicechat/nemotron_voicechat_thinker.py": {
+      "expected_sha256": "a97a02125ffdcedfc3b67e3addc6b9220481b1d0d8bc1312850c3f7b24bd5467",
+      "actual_sha256": "a97a02125ffdcedfc3b67e3addc6b9220481b1d0d8bc1312850c3f7b24bd5467"
+    },
+    "vllm_omni/worker_v2/omni_model_runner.py": {
+      "expected_sha256": "7197eb930fcb68a22735f03611ae5c69d79a4036c84e2b8f7756f9699cd5ddcf",
+      "actual_sha256": "7197eb930fcb68a22735f03611ae5c69d79a4036c84e2b8f7756f9699cd5ddcf"
+    },
+    "vllm_omni/worker_v2/model_states/omni_model_state.py": {
+      "expected_sha256": "01d2daca38470b6be76989c568bafabaae85a7916f788f5900242ef557c3e1a9",
+      "actual_sha256": "01d2daca38470b6be76989c568bafabaae85a7916f788f5900242ef557c3e1a9"
+    }
+  },
+  "all_source_hashes_match": true,
+  "new_module_removed": true,
+  "end_wall": 1796018154.089631
+}

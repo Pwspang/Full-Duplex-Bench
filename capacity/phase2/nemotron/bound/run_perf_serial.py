@@ -3,8 +3,8 @@
 import json,os,signal,subprocess,sys,time,traceback
 from pathlib import Path
 HERE=Path(__file__).resolve().parent
-CJ=sys.argv[1];PARENT=Path.home()/'fdb/capacity_runs/phase2/nemotron-bound';START=time.time();DEADLINE=time.monotonic()+10300
-assert json.loads((PARENT/'token_parity_rewired.json').read_text())['validated']
+CJ=sys.argv[1];PARENT=Path.home()/'fdb/capacity_runs/phase2/nemotron-bound';START=time.time();DEADLINE=time.monotonic()+max(0,float(os.getenv('BOUND_DEADLINE_WALL',str(time.time()+10540)))-time.time()-900)
+assert json.loads((PARENT/'controls/decision.json').read_text())['performance_allowed']
 assert json.loads((PARENT/'batch_audit_rewired.json').read_text())['validated']
 prefix=(HERE/'perf_run.py').read_text();marker='\ntry:\n env='
 assert marker in prefix
@@ -15,10 +15,10 @@ def context(role):
  exec(compile(prefix,str(HERE/'perf_run.py'),'exec'),ctx);sys.argv=args
  ctx['random_points']=[];return ctx
 patched=context('patched');baseline=context('baseline');contexts=[patched,baseline]
-signal.alarm(10500)
+signal.alarm(max(1,int(DEADLINE-time.monotonic())))
 active=None;all_records=[];skipped=[]
 def check():
- if time.monotonic()>DEADLINE:raise TimeoutError('serial study budget reached')
+ if time.monotonic()+360>DEADLINE:raise TimeoutError('allocation cleanup reserve reached')
 def start(c,tag):
  global active
  check();assert active is None
@@ -73,6 +73,8 @@ try:
    if target is None:continue
    phase(patched,target);cov=coverage(patched)
  patched['ns']['dump'](patched['ROOT']/'phase_coverage.json',dict(cov))
+ # Save identical seeded reply audio for an offline semantic comparison.
+ patched['ns']['measure'](patched['env'],4,'semantic-fixed-n4',30,phase='aligned',seed=42,save_audio=4)
  # Priority 2: complete N3/4/5 on each side before widening the patched sweep.
  for n in [3,4,5]:case(patched,n)
  stop()

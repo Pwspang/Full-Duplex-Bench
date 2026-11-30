@@ -1,0 +1,175 @@
+{
+  "token_variation": {
+    "scalar1_vs_scalar2": {
+      "compared": 1700,
+      "different": 50,
+      "fraction": 0.029411764705882353,
+      "by_session": {
+        "s00000": 26,
+        "s00001": 0,
+        "s00002": 0,
+        "s00003": 24
+      }
+    },
+    "scalar1_vs_batched": {
+      "compared": 1700,
+      "different": 44,
+      "fraction": 0.02588235294117647,
+      "by_session": {
+        "s00000": 20,
+        "s00001": 0,
+        "s00002": 0,
+        "s00003": 24
+      }
+    },
+    "scalar2_vs_batched": {
+      "compared": 1700,
+      "different": 24,
+      "fraction": 0.01411764705882353,
+      "by_session": {
+        "s00000": 24,
+        "s00001": 0,
+        "s00002": 0,
+        "s00003": 0
+      }
+    }
+  },
+  "inputs_identical": true,
+  "inputs": {
+    "s00000": [
+      "fdb_clips_7ef95be7ae10.npy",
+      "114",
+      "0"
+    ],
+    "s00001": [
+      "fdb_clips_7f7349d06da2.npy",
+      "431",
+      "0"
+    ],
+    "s00002": [
+      "fdb_clips_c8467bbd9c95.npy",
+      "609",
+      "0"
+    ],
+    "s00003": [
+      "fdb_clips_01329db5a30b.npy",
+      "277",
+      "0"
+    ]
+  },
+  "session_ceiling_all": 5,
+  "model": "/export/home4/wspang/fdb/capacity_runs/phase1/models/whisper-base.en",
+  "device": "cuda",
+  "dtype": "float32",
+  "decoding": "greedy beam1 deterministic seed42; independent 25s chunks",
+  "normalization": "lowercase alphanumeric words preserving internal apostrophes",
+  "caveat": "Pairwise transcript WER is output agreement, not accuracy against human ground truth; Whisper base.en can make transcription errors.",
+  "comparisons": {
+    "scalar1_vs_scalar2": {
+      "by_session": {
+        "s00000": {
+          "reference_words": 53,
+          "hypothesis_words": 49,
+          "word_edits": 24,
+          "wer": 0.4528301886792453,
+          "exact": false
+        },
+        "s00001": {
+          "reference_words": 18,
+          "hypothesis_words": 18,
+          "word_edits": 0,
+          "wer": 0.0,
+          "exact": true
+        },
+        "s00002": {
+          "reference_words": 18,
+          "hypothesis_words": 18,
+          "word_edits": 0,
+          "wer": 0.0,
+          "exact": true
+        },
+        "s00003": {
+          "reference_words": 73,
+          "hypothesis_words": 73,
+          "word_edits": 0,
+          "wer": 0.0,
+          "exact": true
+        }
+      },
+      "reference_words": 162,
+      "word_edits": 24,
+      "wer": 0.14814814814814814
+    },
+    "scalar1_vs_batched": {
+      "by_session": {
+        "s00000": {
+          "reference_words": 53,
+          "hypothesis_words": 50,
+          "word_edits": 6,
+          "wer": 0.11320754716981132,
+          "exact": false
+        },
+        "s00001": {
+          "reference_words": 18,
+          "hypothesis_words": 18,
+          "word_edits": 0,
+          "wer": 0.0,
+          "exact": true
+        },
+        "s00002": {
+          "reference_words": 18,
+          "hypothesis_words": 18,
+          "word_edits": 0,
+          "wer": 0.0,
+          "exact": true
+        },
+        "s00003": {
+          "reference_words": 73,
+          "hypothesis_words": 73,
+          "word_edits": 1,
+          "wer": 0.0136986301369863,
+          "exact": false
+        }
+      },
+      "reference_words": 162,
+      "word_edits": 7,
+      "wer": 0.043209876543209874
+    },
+    "scalar2_vs_batched": {
+      "by_session": {
+        "s00000": {
+          "reference_words": 49,
+          "hypothesis_words": 50,
+          "word_edits": 22,
+          "wer": 0.4489795918367347,
+          "exact": false
+        },
+        "s00001": {
+          "reference_words": 18,
+          "hypothesis_words": 18,
+          "word_edits": 0,
+          "wer": 0.0,
+          "exact": true
+        },
+        "s00002": {
+          "reference_words": 18,
+          "hypothesis_words": 18,
+          "word_edits": 0,
+          "wer": 0.0,
+          "exact": true
+        },
+        "s00003": {
+          "reference_words": 73,
+          "hypothesis_words": 73,
+          "word_edits": 1,
+          "wer": 0.0136986301369863,
+          "exact": false
+        }
+      },
+      "reference_words": 158,
+      "word_edits": 23,
+      "wer": 0.14556962025316456
+    }
+  },
+  "completed_wall": 1796018132.292768
+}

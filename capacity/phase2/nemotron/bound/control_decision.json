@@ -1,0 +1,26 @@
+{
+  "performance_allowed": true,
+  "coordinator_approval_message": "msg_9ff676538e6b",
+  "revised_gate": "measured BF16 duplicate-batch-four reference, scalar control, full FP32 cosine >=0.99999 and no growth",
+  "scalar_control_mismatches": 50,
+  "same_shape_aligned_bit_exact": true,
+  "fp32": {
+    "aligned": {
+      "min_cosine": 0.9999999999959585,
+      "max_abs": 3.650784492492676e-07,
+      "early_mean_rms": 1.5671084373454996e-08,
+      "late_mean_rms": 9.192167796432915e-09,
+      "cosine_pass": true,
+      "no_growth": true
+    },
+    "heterogeneous": {
+      "min_cosine": 0.9999999999933451,
+      "max_abs": 5.736947059631348e-07,
+      "early_mean_rms": 1.907167611791013e-08,
+      "late_mean_rms": 9.262406868517529e-09,
+      "cosine_pass": true,
+      "no_growth": true
+    }
+  },
+  "wall": 1796012267.86995
+}

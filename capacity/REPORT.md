@@ -174,6 +174,39 @@ effect**. A server that de-synchronises frame arrivals across calls, or forms ba
 knee without new hardware. For example, Nemotron N=4 goes from 6/16 to 16/16 passing, and Haru N=32 from 1/32 to 30/32.
 A stage-aware router should at least use rows-per-step and steps-per-period, not count or KV.
 
+## Follow-up (2026-11-30): what bounds the Nemotron thinker, and the fix
+
+Details are in `phase2/nemotron/bound/THINKER_BOUND.md` and `PERF.md`.
+
+**What bounds each part of the thinker step:**
+- **Per-session perception (Conformer encoder) is launch-bound.** Each call launches about 1,160 kernels, which keep the GPU
+  busy for only about 3.5 ms of the ~12.5 ms the call takes. The rest is eager PyTorch dispatch on one CPU thread.
+- **The backbone is memory-bandwidth-bound and flat with rows.** It reads weights at about 1.41 TB/s, 79% of spec.
+- **The sampler is mostly host waiting** at `.tolist()` and `.item()`.
+
+**The cause is in vLLM-Omni, not the model.** Batched perception (#8597) is never called on vLLM-Omni's MRv2 runner. #10365
+removed the only caller, the V1 runner's generic `preprocess_batch` call.
+
+**Effect of restoring that call** (random frame phase; same GPU, day and inputs):
+- 4-row thinker step: 70.7 → 34.7 ms.
+- Per-row increment: 13.6 → 1.35 ms.
+- Sessions per GPU meeting all deadlines: **4 → 8**.
+- GPU utilisation: 74% → 94%.
+
+**The bottleneck moves to the talker.** Its 10-row step is 88.8 ms, over the 80 ms frame period.
+
+**Aligned frame clocks still break it.** With aligned clocks, N=8 fails even with the fix, so the arrival-phase effect from
+finding 2 still holds.
+
+**Correctness.** Batched and scalar perception agree to fp32 roundoff. In bf16, the outputs depend on batch shape (cosine
+about 0.995). The resulting end-to-end token and transcript differences are the same size as two scalar runs differ from each
+other.
+
+**Revised baseline.** On this same-day baseline, scalar N=4 with random phase passed in both seeds. The phase-1 limit of 3
+came from aligned starts.
+
+An upstream issue is drafted at `~/fdb_data/handoff/issue_nemotron_perception_batching.md`.
+
 ## Other findings worth acting on
 
 - **A fixed 3 s response delay in Nemotron on vLLM-Omni.** The talker drips its 37-position speaker prefill at one
