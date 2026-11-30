@@ -1,0 +1,35 @@
+{
+  "gpu_job": "74297",
+  "client_job": "74298",
+  "no_resubmission": true,
+  "start_wall": 1796020124.7129364,
+  "capture_exit": 0,
+  "failure": "Traceback (most recent call last):\n  File \"/export/home4/wspang/fdb/capacity/phase2/nemotron/bound/run_occupancy.py\", line 53, in <module>\n    capture(8,True)\n  File \"/export/home4/wspang/fdb/capacity/phase2/nemotron/bound/run_occupancy.py\", line 19, in capture\n    env=ns['start_server'](tag,True);pool=ns['pool'];print('SERVER',tag,flush=True)\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/export/home4/wspang/fdb/capacity/phase2/nemotron/bound/run_bound.py\", line 72, in start_server\n    if launcher.poll() is not None:raise RuntimeError('launcher exited; see '+str(pool))\n                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: launcher exited; see /export/home4/wspang/fdb/capacity_runs/phase2/nemotron-bound/occupancy/servers/patched-n8\n",
+  "remaining_owned_jobs": [],
+  "queue_after": "",
+  "restored": {
+    "vllm_omni/engine/stage_engine_core_proc.py": {
+      "expected": "791813c012d5df6ace4dd854efe1be8a0f810ebea21a74859721f96bc0265d70",
+      "actual": "791813c012d5df6ace4dd854efe1be8a0f810ebea21a74859721f96bc0265d70"
+    },
+    "vllm_omni/model_executor/models/nemotron_voicechat/nemotron_voicechat_thinker.py": {
+      "expected": "a97a02125ffdcedfc3b67e3addc6b9220481b1d0d8bc1312850c3f7b24bd5467",
+      "actual": "a97a02125ffdcedfc3b67e3addc6b9220481b1d0d8bc1312850c3f7b24bd5467"
+    },
+    "vllm_omni/worker_v2/omni_model_runner.py": {
+      "expected": "7197eb930fcb68a22735f03611ae5c69d79a4036c84e2b8f7756f9699cd5ddcf",
+      "actual": "7197eb930fcb68a22735f03611ae5c69d79a4036c84e2b8f7756f9699cd5ddcf"
+    },
+    "vllm_omni/worker_v2/model_states/omni_model_state.py": {
+      "expected": "01d2daca38470b6be76989c568bafabaae85a7916f788f5900242ef557c3e1a9",
+      "actual": "01d2daca38470b6be76989c568bafabaae85a7916f788f5900242ef557c3e1a9"
+    },
+    "vllm_omni/model_executor/models/nemotron_voicechat/nemotron_voicechat_talker.py": {
+      "expected": "5f183a2083f8e334bbe494787b23de16cf068d113361d3e8e074ed2ebe46e0d5",
+      "actual": "5f183a2083f8e334bbe494787b23de16cf068d113361d3e8e074ed2ebe46e0d5"
+    }
+  },
+  "all_hashes_match": true,
+  "module_removed": true,
+  "end_wall": 1796020167.616103
+}

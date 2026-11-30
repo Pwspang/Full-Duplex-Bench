@@ -1,0 +1,21 @@
+{
+  "passed": true,
+  "start_wall": 1796020683.0825074,
+  "deploy": "/export/home4/wspang/fdb/vllm-omni-cap/capacity/serving/deploy/nemotron_duplex_12.yaml",
+  "modules": [
+    "vllm_omni.cap_bound",
+    "vllm_omni.engine.stage_engine_core_proc",
+    "vllm_omni.worker_v2.omni_model_runner",
+    "vllm_omni.worker_v2.model_states.omni_model_state",
+    "vllm_omni.model_executor.models.nemotron_voicechat.nemotron_voicechat_thinker",
+    "vllm_omni.model_executor.models.nemotron_voicechat.nemotron_voicechat_talker"
+  ],
+  "patched_hashes": {
+    "vllm_omni/engine/stage_engine_core_proc.py": "bd7f9e64be82dbe085a769aa69c4f34714242d449102d2c1b061723b219c171c",
+    "vllm_omni/model_executor/models/nemotron_voicechat/nemotron_voicechat_thinker.py": "04f067d8ba4a39136a4faa53ed182bb836fc700b58c6b622ccb8605cb2cf4643",
+    "vllm_omni/worker_v2/omni_model_runner.py": "6fef4f28b4df69d3f2e9f0f5cea484842082ac7af8367965e2bc6d4c24478938",
+    "vllm_omni/worker_v2/model_states/omni_model_state.py": "64efa1360f6fa76a5ebc11e121d1d11a2f99b4ffd592d774603b184051669abe",
+    "vllm_omni/model_executor/models/nemotron_voicechat/nemotron_voicechat_talker.py": "cb976e148ac11ffd99c2f57d24e2aeb9452f0ff9b3a4df8583dadec3b35f36c1"
+  },
+  "end_wall": 1796020726.8080804
+}

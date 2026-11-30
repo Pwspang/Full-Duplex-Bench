@@ -1,0 +1,98 @@
+--- a/vllm_omni/cap_bound.py
++++ b/vllm_omni/cap_bound.py
+@@ -20,6 +20,7 @@
+ PROF = None
+ PROF_COUNT = 0
+ PROF_TAG = None
++PROF_START = 0
+ 
+ 
+ def config():
+@@ -105,9 +106,7 @@
+         return fn
+     @functools.wraps(fn)
+     def wrapped(self, *args, **kwargs):
+-        global ACTIVE, COUNT, PROF, PROF_COUNT, PROF_TAG
+-        if os.getenv('CAP_STAGE_ID') != '0':
+-            return fn(self, *args, **kwargs)
++        global ACTIVE, COUNT, PROF, PROF_COUNT, PROF_TAG, PROF_START
+         import torch
+         drain()
+         cfg = config()
+@@ -119,22 +118,24 @@
+             PROF_COUNT = 0
+             PROF = torch.profiler.profile(activities=[torch.profiler.ProfilerActivity.CPU, torch.profiler.ProfilerActivity.CUDA], record_shapes=False, profile_memory=False, with_stack=False)
+             PROF.__enter__()
++            PROF_START = time.monotonic()
++            write('clocks', dict(tag=cfg['tag'], stage=os.getenv('CAP_STAGE_ID'), pid=os.getpid(), wall_ns=time.time_ns(), mono_ns=time.perf_counter_ns(), profiler_start=PROF_START))
+         if mode == 'profiler' and PROF is None:
+             return fn(self, *args, **kwargs)
+         begin = torch.cuda.Event(enable_timing=True)
+         finish = torch.cuda.Event(enable_timing=True)
+         begin.record()
+         w0, c0 = time.perf_counter_ns(), time.thread_time_ns()
+-        item = dict(tag=cfg['tag'], mode=mode, wall0_ns=w0, phases=[], events=[('step:start', begin)])
++        item = dict(tag=cfg['tag'], mode=mode, stage=os.getenv('CAP_STAGE_ID'), pid=os.getpid(), epoch0_ns=time.time_ns(), wall0_ns=w0, phases=[], events=[('step:start', begin)])
+         ACTIVE = item
+         counts = {}
+         schedule = self.scheduler.schedule
+         def scheduled(*a, **kw):
+             result = schedule(*a, **kw)
+-            counts.update(rows=len(result.num_scheduled_tokens), tokens=sum(result.num_scheduled_tokens.values()))
++            counts.update(rows=len(result.num_scheduled_tokens), tokens=sum(result.num_scheduled_tokens.values()), request_ids=list(result.num_scheduled_tokens))
+             return result
+         self.scheduler.schedule = scheduled
+-        record = torch.profiler.record_function('CAP/step') if PROF is not None else contextlib.nullcontext()
++        record = torch.profiler.record_function(f'CAP/step/{w0}') if PROF is not None else contextlib.nullcontext()
+         try:
+             with record:
+                 result = fn(self, *args, **kwargs)
+@@ -159,9 +160,11 @@
+                 PROF.step()
+                 if counts.get('tokens'):
+                     PROF_COUNT += 1
+-                if PROF_COUNT >= cfg.get('profile_steps', 20):
++                if time.monotonic() - PROF_START >= cfg.get('profile_duration_s', 10):
+                     PROF.__exit__(None, None, None)
+-                    PROF.export_chrome_trace(str(Path(ROOT) / f'{PROF_TAG}-{os.getpid()}.chrome.json'))
++                    PROF.export_chrome_trace(str(Path(ROOT) / f'{PROF_TAG}-stage{os.getenv("CAP_STAGE_ID")}-{os.getpid()}.chrome.json'))
++                    drain()
++                    write('capture_done', dict(tag=PROF_TAG, stage=os.getenv('CAP_STAGE_ID'), pid=os.getpid(), wall_ns=time.time_ns(), mono_ns=time.perf_counter_ns(), productive_steps=PROF_COUNT))
+                     PROF = None
+         return result
+     return wrapped
+--- a/vllm_omni/model_executor/models/nemotron_voicechat/nemotron_voicechat_talker.py
++++ b/vllm_omni/model_executor/models/nemotron_voicechat/nemotron_voicechat_talker.py
+@@ -34,6 +34,8 @@
+ """
+ 
+ from __future__ import annotations
++
++from vllm_omni import cap_bound
+ 
+ from vllm_omni.cap_trace import note_frame as cap_note_frame
+ 
+@@ -218,6 +220,7 @@
+         assert input_ids is not None
+         return self.embed_input_ids(input_ids)
+ 
++    @cap_bound.timed("logits")
+     def compute_logits(self, hidden_states: torch.Tensor | OmniOutput, sampling_metadata: Any = None) -> torch.Tensor:
+         if isinstance(hidden_states, OmniOutput):
+             hidden_states = hidden_states.text_hidden_states
+@@ -228,6 +231,7 @@
+         logits[:, _STOP_TOKEN] = flag * 10.0
+         return logits
+ 
++    @cap_bound.timed("postprocess")
+     def make_omni_output(self, model_outputs: torch.Tensor | OmniOutput, **kwargs: Any) -> OmniOutput:
+         if isinstance(model_outputs, OmniOutput):
+             return model_outputs
+@@ -914,6 +918,7 @@
+         counts as finished from the start)."""
+         return bool(session["codec_streaming"]) or bool(session["upstream_finished"])
+ 
++    @cap_bound.timed("preprocess")
+     def preprocess(
+         self,
+         input_ids: torch.Tensor,

@@ -1,0 +1,14 @@
+{
+  "passed": true,
+  "captures": [
+    "patched-n8",
+    "patched-n10",
+    "scalar-n4"
+  ],
+  "all_causal_edges_valid": true,
+  "all_kernels_attributed": true,
+  "max_account_gpus": 1,
+  "source_hashes_restored": 5,
+  "jobs_remaining": [],
+  "report_bytes": 42611
+}
