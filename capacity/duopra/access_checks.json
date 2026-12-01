@@ -1,0 +1,18 @@
+{
+  "initial_check": {
+    "authentication": "anonymous",
+    "outcome": "GatedRepoError",
+    "http_status": 401
+  },
+  "access_available_check": {
+    "outcome": "success",
+    "revision": "4fa4bdd10242b3d1ae2ac99875547e24a5847efc"
+  },
+  "final_check": {
+    "checked_at_utc": "2026-12-01T08:05:11.405143+00:00",
+    "force_download": true,
+    "outcome": "success",
+    "config_path": "/export/home4/wspang/.cache/huggingface/hub/models--Chechen123--Duopra/snapshots/4fa4bdd10242b3d1ae2ac99875547e24a5847efc/config.json"
+  },
+  "worker_created_or_copied_credentials": false
+}

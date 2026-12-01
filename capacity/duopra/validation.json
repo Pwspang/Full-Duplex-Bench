@@ -1,0 +1,53 @@
+{
+  "duopra": {
+    "native_chunks": 120,
+    "profiled_selected_chunks": 20,
+    "native_vs_profile_exact_outputs": 20,
+    "kernel_attribution": "all assigned; phase counts sum to chunk counts",
+    "graph_launches": 0,
+    "control": {
+      "listen": {
+        "n": 38,
+        "native_phase_timers_p50_ms": 119.064155,
+        "timers_off_p50_ms": 119.085778,
+        "timers_change_percent": -0.018157499882143213,
+        "exact_output_matches": 38
+      },
+      "speak": {
+        "n": 12,
+        "native_phase_timers_p50_ms": 646.7755445,
+        "timers_off_p50_ms": 651.195414,
+        "timers_change_percent": -0.6787316687091982,
+        "exact_output_matches": 12
+      }
+    },
+    "max_native_rtf": 0.997646536,
+    "max_native_lateness_ms": 2.2127351257950068
+  },
+  "venus": {
+    "native_chunks": 120,
+    "profiled_selected_chunks": 20,
+    "native_vs_profile_exact_outputs": 20,
+    "kernel_attribution": "all assigned; phase counts sum to chunk counts",
+    "graph_launches": 0,
+    "control": {
+      "listen": {
+        "n": 37,
+        "native_phase_timers_p50_ms": 75.744164,
+        "timers_off_p50_ms": 75.22714,
+        "timers_change_percent": 0.6872838712198792,
+        "exact_output_matches": 37
+      },
+      "speak": {
+        "n": 13,
+        "native_phase_timers_p50_ms": 398.191841,
+        "timers_off_p50_ms": 399.347007,
+        "timers_change_percent": -0.2892637179574553,
+        "exact_output_matches": 13
+      }
+    },
+    "max_native_rtf": 0.496047261,
+    "max_native_lateness_ms": 1.3767140917479992
+  },
+  "python_parse": "passed"
+}

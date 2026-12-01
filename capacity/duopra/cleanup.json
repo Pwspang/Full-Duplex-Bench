@@ -1,0 +1,19 @@
+{
+  "cancelled_at_utc": "2026-12-01T08:02:25Z",
+  "owned_gpu_job": 74745,
+  "state": "CANCELLED by 2030",
+  "elapsed": "00:21:24",
+  "allocated_tres": "billing=16,cpu=16,gres/gpu=1,node=1",
+  "owned_job_absent_from_followup_squeue": true,
+  "other_job": {"id": 74739, "name": "sgl-voice-cap", "state": "RUNNING", "gpus": 1, "modified": false},
+  "automatic_resubmissions": 0,
+  "gpu_allocations_submitted": 1,
+  "cpu_only_allocations_submitted": 0,
+  "failed_warmup_step": "74745.0; FP32 attention-mask input cast fixed before measurement",
+  "successful_trace_steps": ["74745.1", "74745.3", "74745.4", "74745.5"],
+  "successful_control_steps": ["74745.6", "74745.8"],
+  "public_app_git_status_clean": true,
+  "vllm_omni_cap_modified": false,
+  "git_commits_created": 0,
+  "credentials_created_or_copied_by_worker": false
+}

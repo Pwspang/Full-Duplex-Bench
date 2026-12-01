@@ -1,0 +1,35 @@
+{
+  "/export/home4/wspang/.cache/huggingface/hub/models--Chechen123--Duopra/snapshots/4fa4bdd10242b3d1ae2ac99875547e24a5847efc": {
+    "params_by_dtype": {
+      "F32": 6949812736,
+      "BF16": 2422007698
+    },
+    "thinker_matrix_params_by_dtype": {
+      "F32": 6945767424
+    },
+    "source_sha256": {
+      "processing_minicpmo.py": "6d2062aebb27eef6b88dd513636b83be814bf7730800aaf716244c26024a71fc",
+      "utils.py": "ef0ddec133dcb489b7db2995e5cd291254270d5ec924d0fa96142b5bed390780",
+      "modeling_navit_siglip.py": "1a40a58cb7dfa93f723685f860d1cf3caf3a0ecf52b7904db0c4007aacd1536f",
+      "modeling_minicpmo.py": "b7b4070cead9b88347f6e39d8333706ec007e2a832d6bcde5755063bf1453774",
+      "configuration_minicpmo.py": "4992d7f26c99fc7b44857b4dbb59cc20714d615d189f503dceed29cf05a8cbd4",
+      "tokenization_minicpmo_fast.py": "283baa1ce234569529f58473e459c6a1c206eaae76f426f5842bed2051bc19b7"
+    }
+  },
+  "/export/home4/wspang/.cache/huggingface/hub/models--inclusionAI--Realtime-Venus/snapshots/a1d95d3ac61416c8db34736b152241396850a6ed/Realtime-Venus-Audio": {
+    "params_by_dtype": {
+      "BF16": 9371820434
+    },
+    "thinker_matrix_params_by_dtype": {
+      "BF16": 6945767424
+    },
+    "source_sha256": {
+      "processing_minicpmo.py": "6d2062aebb27eef6b88dd513636b83be814bf7730800aaf716244c26024a71fc",
+      "utils.py": "ef0ddec133dcb489b7db2995e5cd291254270d5ec924d0fa96142b5bed390780",
+      "modeling_minicpmo.py": "b7b4070cead9b88347f6e39d8333706ec007e2a832d6bcde5755063bf1453774",
+      "modeling_navit_siglip.py": "1a40a58cb7dfa93f723685f860d1cf3caf3a0ecf52b7904db0c4007aacd1536f",
+      "configuration_minicpmo.py": "33c30ed34e6d3e4655bffdc04555689b2d15a28fb40e8a0df3babc2061efb8be",
+      "tokenization_minicpmo_fast.py": "283baa1ce234569529f58473e459c6a1c206eaae76f426f5842bed2051bc19b7"
+    }
+  }
+}

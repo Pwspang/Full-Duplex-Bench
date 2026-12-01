@@ -1,0 +1,34 @@
+{
+  "torch": "2.8.0+cu128",
+  "cuda": "12.8",
+  "transformers": "4.51.0",
+  "models": [
+    {
+      "path": "/export/home4/wspang/.cache/huggingface/hub/models--Chechen123--Duopra/snapshots/4fa4bdd10242b3d1ae2ac99875547e24a5847efc",
+      "model_class": "<class 'transformers_modules.4fa4bdd10242b3d1ae2ac99875547e24a5847efc.modeling_minicpmo.MiniCPMO'>",
+      "shards": 8
+    },
+    {
+      "path": "/export/home4/wspang/.cache/huggingface/hub/models--inclusionAI--Realtime-Venus/snapshots/a1d95d3ac61416c8db34736b152241396850a6ed/Realtime-Venus-Audio",
+      "model_class": "<class 'transformers_modules.Realtime-Venus-Audio.modeling_minicpmo.MiniCPMO'>",
+      "shards": 4
+    }
+  ],
+  "audio": [
+    {
+      "path": "/export/home4/wspang/fdb/capacity_runs/duopra/input/clip1.wav",
+      "seconds": 24.0
+    },
+    {
+      "path": "/export/home4/wspang/fdb/capacity_runs/duopra/input/clip2.wav",
+      "seconds": 24.0
+    },
+    {
+      "path": "/export/home4/wspang/fdb/capacity_runs/duopra/input/clip3.wav",
+      "seconds": 24.0
+    }
+  ],
+  "samples": 1920000,
+  "script_parse": "passed",
+  "imports": "passed"
+}
